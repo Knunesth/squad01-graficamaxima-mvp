@@ -200,10 +200,10 @@ describe('scripts/migrate.js', { skip: motivoParaPular() }, () => {
     const resultado = migrar();
     assert.equal(resultado.status, 0, resultado.stderr);
     const aplicadas = [...resultado.stdout.matchAll(/Migração aplicada: (\S+)/g)].map((m) => m[1]);
-    assert.equal(aplicadas.length, 8);
+    assert.equal(aplicadas.length, 9);
     assert.deepEqual(aplicadas, [...aplicadas].sort());
     const { rows } = await pool.query(`SELECT count(*)::int AS total FROM "${schema}".schema_migrations`);
-    assert.equal(rows[0].total, 8);
+    assert.equal(rows[0].total, 9);
     const tabelas = await pool.query('SELECT table_name FROM information_schema.tables WHERE table_schema = $1', [schema]);
     const nomes = tabelas.rows.map((r) => r.table_name);
     for (const tabela of ['usuario', 'cliente', 'orcamento', 'item', 'material', 'preco_m2', 'historico_log', 'relatorio', 'relatorio_envio', 'whatsapp_destinatario']) {

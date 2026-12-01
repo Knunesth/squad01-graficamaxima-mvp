@@ -159,6 +159,40 @@ describe('catálogo de materiais', () => {
     assert.equal((await ctx.req('/api/materiais', { method: 'POST', cookie: s.atendente, body: { ...material, categoria: 'Outra' } })).status, 403);
   });
 
+  it('só administrador renomeia e exclui categorias', async () => {
+    const url = (nome) => `/api/materiais/categorias/${encodeURIComponent(nome)}`;
+    assert.equal((await ctx.req(url('Bloco'), { method: 'PUT', cookie: s.atendente, body: { nome: 'Blocos' } })).status, 403);
+    assert.equal((await ctx.req(url('Bloco'), { method: 'DELETE', cookie: s.atendente })).status, 403);
+  });
+
+  it('renomeia a categoria e leva os materiais junto', async () => {
+    const url = (nome) => `/api/materiais/categorias/${encodeURIComponent(nome)}`;
+    const criado = await ctx.req('/api/materiais', { method: 'POST', cookie: s.admin, body: { ...material, categoria: 'Renomear', nome: 'Item da categoria' } });
+    assert.equal(criado.status, 201);
+    assert.equal((await ctx.req(url('Renomear'), { method: 'PUT', cookie: s.admin, body: { nome: 'x' } })).status, 422);
+    assert.equal((await ctx.req(url('Renomear'), { method: 'PUT', cookie: s.admin, body: { nome: 'Kraft' } })).status, 409, 'não mescla com categoria existente');
+    assert.equal((await ctx.req(url('Não existe'), { method: 'PUT', cookie: s.admin, body: { nome: 'Outra' } })).status, 404);
+    const ok = await ctx.req(url('Renomear'), { method: 'PUT', cookie: s.admin, body: { nome: '  Renomeada ' } });
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.nome, 'Renomeada');
+    const lista = await ctx.req('/api/materiais', { cookie: s.atendente });
+    assert.ok(lista.body.categorias.includes('Renomeada'));
+    assert.ok(!lista.body.categorias.includes('Renomear'));
+    assert.ok(lista.body.itens.some((m) => m.categoria === 'Renomeada' && m.nome === 'Item da categoria'));
+  });
+
+  it('exclui categoria vazia e recusa a que ainda tem materiais', async () => {
+    const url = (nome) => `/api/materiais/categorias/${encodeURIComponent(nome)}`;
+    const comMaterial = await ctx.req(url('Renomeada'), { method: 'DELETE', cookie: s.admin });
+    assert.equal(comMaterial.status, 409);
+    assert.match(comMaterial.body.error, /ainda tem materiais/);
+    const vazia = await ctx.req(url('Bloco'), { method: 'DELETE', cookie: s.admin });
+    assert.equal(vazia.status, 200);
+    const lista = await ctx.req('/api/materiais', { cookie: s.atendente });
+    assert.ok(!lista.body.categorias.includes('Bloco'));
+    assert.equal((await ctx.req(url('Bloco'), { method: 'DELETE', cookie: s.admin })).status, 404);
+  });
+
   it('edita e faz remoção lógica, preservando o registro', async () => {
     const editar = await ctx.req(`/api/materiais/${idMaterial}`, { method: 'PUT', cookie: s.admin, body: { ...material, nome: 'Offset 90g', custo_unitario: 0.2 } });
     assert.equal(editar.status, 200);
