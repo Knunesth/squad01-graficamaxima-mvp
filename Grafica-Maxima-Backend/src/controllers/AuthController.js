@@ -18,7 +18,7 @@ async function login(req, res) {
   ).toLowerCase();
   const senha = texto(req.body.senha, "Senha", 256, true);
   const { rows } = await db.query(
-    "SELECT id_usuario, nome, login, tipo, ativo, senha_hash, token_version FROM usuario WHERE login = $1 OR email = $2 LIMIT 1",
+    "SELECT id_usuario, nome, login, tipo, ativo, senha_hash, token_version FROM usuario WHERE login = $1 OR email = $2 ORDER BY (login = $1) DESC, id_usuario LIMIT 1",
     [login, login],
   );
   const user = rows[0];
