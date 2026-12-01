@@ -28,6 +28,28 @@ export function useSalvarMaterial() {
   });
 }
 
+export function useRenomearCategoria() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ atual, novo }) => {
+      const { data } = await api.put(`/api/materiais/categorias/${encodeURIComponent(atual)}`, { nome: novo });
+      return data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["catalogo"] }),
+  });
+}
+
+export function useExcluirCategoria() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (nome) => {
+      const { data } = await api.delete(`/api/materiais/categorias/${encodeURIComponent(nome)}`);
+      return data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["catalogo"] }),
+  });
+}
+
 export function useDeletarMaterial() {
   const queryClient = useQueryClient();
   return useMutation({

@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import { mensagemErro } from "@/shared/services/api.js";
@@ -11,6 +11,8 @@ import {
   useCatalogo,
   useSalvarMaterial,
   useDeletarMaterial,
+  useRenomearCategoria,
+  useExcluirCategoria,
 } from "@/features/catalog/hooks/useCatalog.js";
 
 const NOVA_CATEGORIA = "__nova__";
@@ -25,6 +27,8 @@ export default function Papeis() {
   const { usuario } = useContext(SessionContext);
   const admin = usuario.tipo === "admin";
   const [editando, setEditando] = useState(null);
+  const [renomeando, setRenomeando] = useState(null);
+  const [excluindo, setExcluindo] = useState(null);
   const { data: dados, isLoading, error } = useCatalogo();
 
   const categorias = dados
@@ -65,13 +69,30 @@ export default function Papeis() {
                   <header>
                     <h2>{categoria}</h2>
                     {admin && (
-                      <Button
-                        variant="subtle"
-                        onClick={() => setEditando({ categoria })}
-                        aria-label={`Adicionar material em ${categoria}`}
-                      >
-                        <Plus size={16} aria-hidden="true" /> Adicionar
-                      </Button>
+                      <div className="row-actions">
+                        <Button
+                          variant="subtle"
+                          onClick={() => setEditando({ categoria })}
+                          aria-label={`Adicionar material em ${categoria}`}
+                        >
+                          <Plus size={16} aria-hidden="true" /> Adicionar
+                        </Button>
+                        <Button
+                          variant="subtle"
+                          onClick={() => setRenomeando(categoria)}
+                          aria-label={`Renomear categoria ${categoria}`}
+                        >
+                          <Pencil size={16} aria-hidden="true" /> Renomear
+                        </Button>
+                        <Button
+                          variant="subtle"
+                          className="text-danger"
+                          onClick={() => setExcluindo(categoria)}
+                          aria-label={`Excluir categoria ${categoria}`}
+                        >
+                          <Trash2 size={16} aria-hidden="true" /> Excluir
+                        </Button>
+                      </div>
                     )}
                   </header>
                   <div className="table-scroll" role="region" aria-label={`Materiais da categoria ${categoria}`} tabIndex={0}>
@@ -119,7 +140,97 @@ export default function Papeis() {
       {editando && (
         <MaterialModal material={editando} categorias={categorias} fechar={() => setEditando(null)} />
       )}
+      {renomeando && <RenomearCategoriaModal categoria={renomeando} fechar={() => setRenomeando(null)} />}
+      {excluindo && <ExcluirCategoriaModal categoria={excluindo} fechar={() => setExcluindo(null)} />}
     </>
+  );
+}
+
+function RenomearCategoriaModal({ categoria, fechar }) {
+  const toast = useToast();
+  const mutation = useRenomearCategoria();
+  const [nome, setNome] = useState(categoria);
+  const novo = nome.trim();
+  const invalido = novo.length < 2 || novo.length > 50;
+
+  function enviar(event) {
+    event.preventDefault();
+    if (invalido) return;
+    if (novo === categoria) return fechar();
+    mutation.mutate(
+      { atual: categoria, novo },
+      {
+        onSuccess: () => {
+          toast.success(`Categoria renomeada para ${novo}.`);
+          fechar();
+        },
+      },
+    );
+  }
+
+  return (
+    <Modal
+      title={`Renomear categoria ${categoria}`}
+      description="Os materiais da categoria passam para o novo nome."
+      onClose={fechar}
+    >
+      <form className="form-grid" onSubmit={enviar} noValidate>
+        <InputField
+          className="span-2"
+          label="Nome da categoria"
+          value={nome}
+          onChange={(event) => setNome(event.target.value)}
+          maxLength={50}
+          autoFocus
+          error={nome && invalido ? "Informe de 2 a 50 caracteres." : undefined}
+        />
+        {mutation.error && (
+          <div className="span-2">
+            <Feedback error={mensagemErro(mutation.error)} />
+          </div>
+        )}
+        <div className="form-actions span-2">
+          <Button variant="subtle" onClick={fechar} disabled={mutation.isPending}>
+            <X size={18} aria-hidden="true" /> Cancelar
+          </Button>
+          <Button type="submit" disabled={invalido} loading={mutation.isPending}>
+            <Save size={18} aria-hidden="true" /> Salvar
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function ExcluirCategoriaModal({ categoria, fechar }) {
+  const toast = useToast();
+  const mutation = useExcluirCategoria();
+
+  function excluir() {
+    mutation.mutate(categoria, {
+      onSuccess: () => {
+        toast.success(`Categoria ${categoria} excluída.`);
+        fechar();
+      },
+    });
+  }
+
+  return (
+    <Modal
+      title={`Excluir categoria ${categoria}`}
+      description="Só é possível excluir categorias sem materiais. Para as demais, remova ou mova os materiais antes."
+      onClose={fechar}
+    >
+      {mutation.error && <Feedback error={mensagemErro(mutation.error)} />}
+      <div className="form-actions">
+        <Button variant="subtle" onClick={fechar} disabled={mutation.isPending}>
+          <X size={18} aria-hidden="true" /> Cancelar
+        </Button>
+        <Button className="text-danger" onClick={excluir} loading={mutation.isPending}>
+          <Trash2 size={18} aria-hidden="true" /> Excluir categoria
+        </Button>
+      </div>
+    </Modal>
   );
 }
 
@@ -128,12 +239,16 @@ function MaterialModal({ material, categorias, fechar }) {
   const mutation = useSalvarMaterial();
   const deleteMutation = useDeletarMaterial();
   const busy = mutation.isPending || deleteMutation.isPending;
-  const [categoriaEscolhida, setCategoriaEscolhida] = useState(material.categoria || "");
+  // "Novo tipo de papel" já abre com "Criar nova categoria" selecionada.
+  const [categoriaEscolhida, setCategoriaEscolhida] = useState(
+    material.categoria || (material.id_material ? "" : NOVA_CATEGORIA),
+  );
 
   const {
     register,
     control,
     handleSubmit,
+    setFocus,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -145,6 +260,14 @@ function MaterialModal({ material, categorias, fechar }) {
       lucro_unitario: Number(material.lucro_unitario || 0),
     },
   });
+
+  // O modal abre depois da montagem e leva o foco para o primeiro campo; por
+  // isso o foco no nome da nova categoria é pedido logo em seguida.
+  useEffect(() => {
+    if (categoriaEscolhida !== NOVA_CATEGORIA) return undefined;
+    const timer = setTimeout(() => setFocus("nova_categoria"), 0);
+    return () => clearTimeout(timer);
+  }, [categoriaEscolhida, setFocus]);
 
   const onSubmit = (dados) => {
     const categoria =
