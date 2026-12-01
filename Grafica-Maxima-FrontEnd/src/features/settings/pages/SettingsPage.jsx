@@ -1,9 +1,9 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChartColumn, KeyRound, Layers3, Users } from "lucide-react";
 import { SessionContext } from "@/app/SessionContext.js";
 import { mensagemErro } from "@/shared/services/api.js";
-import { Button, Feedback, InputField } from "@/shared/components/ui";
+import { Button, Feedback, PasswordField } from "@/shared/components/ui";
 import { useToast } from "@/shared/hooks/useToast.js";
 import { PageHeader } from "@/shared/components/layout";
 import { useTrocarSenha } from "@/features/users/hooks/useUsers.js";
@@ -13,6 +13,7 @@ export default function Configuracao() {
   const toast = useToast();
   const admin = usuario.tipo === "admin";
   const senha = useTrocarSenha();
+  const [erroConfirmacao, setErroConfirmacao] = useState("");
 
   return (
     <>
@@ -53,6 +54,11 @@ export default function Configuracao() {
             onSubmit={(event) => {
               event.preventDefault();
               const form = new FormData(event.currentTarget);
+              if (form.get("nova_senha") !== form.get("confirmar_senha")) {
+                setErroConfirmacao("As senhas não conferem. Digite a mesma senha nova nos dois campos.");
+                return;
+              }
+              setErroConfirmacao("");
               senha.mutate(
                 { senha_atual: form.get("senha_atual"), nova_senha: form.get("nova_senha") },
                 {
@@ -64,14 +70,22 @@ export default function Configuracao() {
               );
             }}
           >
-            <InputField label="Senha atual" name="senha_atual" type="password" autoComplete="current-password" required />
-            <InputField
+            <PasswordField label="Senha atual" name="senha_atual" autoComplete="current-password" required />
+            <PasswordField
               label="Nova senha (mínimo de 12 caracteres)"
               name="nova_senha"
-              type="password"
               minLength={12}
               maxLength={256}
               autoComplete="new-password"
+              required
+            />
+            <PasswordField
+              label="Confirmar nova senha"
+              name="confirmar_senha"
+              maxLength={256}
+              autoComplete="new-password"
+              error={erroConfirmacao}
+              onChange={() => erroConfirmacao && setErroConfirmacao("")}
               required
             />
             <Feedback error={senha.error ? mensagemErro(senha.error) : ""} />

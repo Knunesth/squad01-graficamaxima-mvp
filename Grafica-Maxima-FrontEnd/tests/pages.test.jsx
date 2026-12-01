@@ -245,16 +245,93 @@ describe("Papel — novo tipo", () => {
     itens: [{ id_material: 1, categoria: "Offset", nome: "couchê 250", custo_fixo: 1, custo_unitario: 1, lucro_fixo: 1, lucro_unitario: 1, ativo: true }],
   };
 
-  it("mostra \"Criar nova categoria\" no início da lista e já foca o campo do nome", async () => {
+  it("abre com \"Criar nova categoria\" já selecionada e foca o campo do nome", async () => {
     api.get.mockResolvedValue({ data: catalogo });
     const { default: Papeis } = await import("@/features/catalog/pages/PapersPage.jsx");
     renderComApp(<Papeis />, { usuario: ADMIN, rota: "/papel" });
     await userEvent.click(await screen.findByRole("button", { name: /Novo tipo de papel/ }));
 
-    const opcoes = within(screen.getByLabelText("Categoria")).getAllByRole("option").map((o) => o.textContent);
+    const select = screen.getByLabelText("Categoria");
+    const opcoes = within(select).getAllByRole("option").map((o) => o.textContent);
     expect(opcoes.slice(0, 3)).toEqual(["Selecione...", "+ Criar nova categoria", "Offset"]);
+    expect(select).toHaveValue("__nova__");
+    await waitFor(() => expect(screen.getByLabelText("Nome da nova categoria")).toHaveFocus());
+  });
 
-    await userEvent.selectOptions(screen.getByLabelText("Categoria"), "+ Criar nova categoria");
-    expect(await screen.findByLabelText("Nome da nova categoria")).toHaveFocus();
+  it("\"Adicionar\" dentro de uma categoria mantém a categoria escolhida", async () => {
+    api.get.mockResolvedValue({ data: catalogo });
+    const { default: Papeis } = await import("@/features/catalog/pages/PapersPage.jsx");
+    renderComApp(<Papeis />, { usuario: ADMIN, rota: "/papel" });
+    await userEvent.click(await screen.findByRole("button", { name: "Adicionar material em Offset" }));
+    expect(screen.getByLabelText("Categoria")).toHaveValue("Offset");
+  });
+
+  it("renomeia a categoria pela tela", async () => {
+    api.get.mockResolvedValue({ data: catalogo });
+    api.put.mockResolvedValue({ data: { message: "Categoria atualizada.", nome: "Papéis" } });
+    const { default: Papeis } = await import("@/features/catalog/pages/PapersPage.jsx");
+    renderComApp(<Papeis />, { usuario: ADMIN, rota: "/papel" });
+    await userEvent.click(await screen.findByRole("button", { name: "Renomear categoria Offset" }));
+    const campo = screen.getByLabelText("Nome da categoria");
+    await userEvent.clear(campo);
+    await userEvent.type(campo, "Papéis");
+    await userEvent.click(screen.getByRole("button", { name: /Salvar/ }));
+    expect(api.put).toHaveBeenCalledWith("/api/materiais/categorias/Offset", { nome: "Papéis" });
+  });
+
+  it("exclui a categoria pela tela e mostra o motivo quando a API recusa", async () => {
+    api.get.mockResolvedValue({ data: catalogo });
+    api.delete.mockRejectedValue(erroDaApi(409, "Esta categoria ainda tem materiais. Remova ou mova os materiais antes de excluí-la."));
+    const { default: Papeis } = await import("@/features/catalog/pages/PapersPage.jsx");
+    renderComApp(<Papeis />, { usuario: ADMIN, rota: "/papel" });
+    await userEvent.click(await screen.findByRole("button", { name: "Excluir categoria Offset" }));
+    await userEvent.click(screen.getByRole("button", { name: /Excluir categoria$/ }));
+    expect(api.delete).toHaveBeenCalledWith("/api/materiais/categorias/Offset");
+    expect(await screen.findByRole("alert")).toHaveTextContent("ainda tem materiais");
+  });
+});
+
+describe("Configurações — trocar senha", () => {
+  const abrir = async () => {
+    const { default: Configuracao } = await import("@/features/settings/pages/SettingsPage.jsx");
+    renderComApp(<Configuracao />, { usuario: ADMIN, rota: "/configuracao" });
+  };
+
+  it("cada campo de senha tem o botão do olho para mostrar e ocultar", async () => {
+    await abrir();
+    const campos = [
+      ["senha atual", /^Senha atual/],
+      ["nova senha (mínimo de 12 caracteres)", /^Nova senha/],
+      ["confirmar nova senha", /^Confirmar nova senha/],
+    ];
+    for (const [rotulo, texto] of campos) {
+      const botao = screen.getByRole("button", { name: `Mostrar ${rotulo}` });
+      const campo = screen.getByLabelText(texto);
+      expect(campo).toHaveAttribute("type", "password");
+      await userEvent.click(botao);
+      expect(campo).toHaveAttribute("type", "text");
+    }
+  });
+
+  it("não envia quando a confirmação é diferente da senha nova", async () => {
+    await abrir();
+    await userEvent.type(screen.getByLabelText("Senha atual"), "senha-atual-1234");
+    await userEvent.type(screen.getByLabelText(/^Nova senha/), "senha-nova-12345");
+    await userEvent.type(screen.getByLabelText("Confirmar nova senha"), "senha-nova-99999");
+    await userEvent.click(screen.getByRole("button", { name: /Alterar senha/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("As senhas não conferem");
+    expect(api.post).not.toHaveBeenCalled();
+  });
+
+  it("envia quando a confirmação confere", async () => {
+    api.post.mockResolvedValue({ data: { message: "ok" } });
+    await abrir();
+    await userEvent.type(screen.getByLabelText("Senha atual"), "senha-atual-1234");
+    await userEvent.type(screen.getByLabelText(/^Nova senha/), "senha-nova-12345");
+    await userEvent.type(screen.getByLabelText("Confirmar nova senha"), "senha-nova-12345");
+    await userEvent.click(screen.getByRole("button", { name: /Alterar senha/ }));
+    await waitFor(() =>
+      expect(api.post).toHaveBeenCalledWith("/api/auth/password", { senha_atual: "senha-atual-1234", nova_senha: "senha-nova-12345" }),
+    );
   });
 });
