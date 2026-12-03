@@ -35,7 +35,7 @@ Legenda: ✅ pronto e verificável no repositório · ⚠️ pronto, mas depende
 
 1. **Entrevista com humanos.** O roteiro exige pelo menos uma. Não há registro dela no repositório e ela não pode ser criada por IA. O roteiro de perguntas está pronto na seção 1.5; falta aplicá-lo à administradora da gráfica ou a uma atendente e anexar o relato.
 2. **O relatório antigo de arquitetura descreve funções que o sistema não tem.** O PDF `Documentações-Basicas/RELATÓRIO DE ARQUITETURA E TRATAMENTO DE ERROS.pdf` fala de assistente de IA (Copilot Drawer), upload de briefing com OCR, circuit breaker de IA e `errorHandler.js` no frontend. Nada disso existe no sistema. Ele também se identifica como "Squad 15". Recomendo **não entregá-lo**; este documento o substitui.
-3. **A apresentação original (`Grafica Maxima - Entregável.pdf`) promete itens que o MVP não tinha**: motor de aproveitamento de folha 66×96 cm, caching em memória, CI/CD e testes com Jest. A análise do MVP (`Documentações-Basicas/analysis_results.md`) já registrou essa diferença. Os testes e a publicação agora existem; o motor de folha e o caching continuam **não implementados** e não devem ser apresentados como prontos.
+3. **A apresentação original (`Grafica Maxima - Entregável.pdf`) promete itens que o MVP não tinha**: motor de aproveitamento de folha 66×96 cm, caching em memória, CI/CD e testes com Jest. A análise do MVP (`Documentacao-Geral/historico/Documentacoes-Basicas/analysis_results.md`) já registrou essa diferença. Os testes e a publicação agora existem; o motor de folha e o caching continuam **não implementados** e não devem ser apresentados como prontos.
 
 ---
 
@@ -116,7 +116,7 @@ Todos os casos abaixo têm comportamento definido no sistema. Os marcados com �
 
 **Resultado da entrevista com humanos:** ❌ _a realizar. Anexar aqui nome ou papel da pessoa, data, trechos relevantes e a decisão que a entrevista gerou._
 
-**Entrevista com agente inteligente — simulada.** Feita com a Claude (Anthropic) no papel da administradora, usando **somente** os problemas documentados em `Documentações-Basicas/analysis_results.md` e em `Grafica Maxima - Entregável.pdf`. É uma simulação para levantar perguntas, não é evidência de campo e **não substitui** a entrevista humana.
+**Entrevista com agente inteligente — simulada.** Feita com a Claude (Anthropic) no papel da administradora, usando **somente** os problemas documentados em `Documentacao-Geral/historico/Documentacoes-Basicas/analysis_results.md` e em `Grafica Maxima - Entregável.pdf`. É uma simulação para levantar perguntas, não é evidência de campo e **não substitui** a entrevista humana.
 
 | Pergunta | Resposta simulada | Hipótese |
 |---|---|---|
@@ -188,7 +188,7 @@ O sistema não tem tela de IA (a IA não roda no produto). O foco é interface l
 
 ### 3.1 Wireframes e telas
 
-Capturas reais do sistema em `docs/entrega-riseup/`:
+Capturas reais do sistema em `Documentacao-Geral/entregas/entrega-riseup/`:
 
 | Tela | Captura |
 |---|---|
@@ -201,7 +201,7 @@ Capturas reais do sistema em `docs/entrega-riseup/`:
 | Relatórios | `depois-relatorios.png` |
 | Usuários | `depois-usuarios.png` |
 
-As demais telas (clientes, papel, configurações, estados vazios e versão de celular) estão em `qa-evidence/design/` nas dimensões 320, 390, 768, 1024, 1440 e 1920 pixels.
+As demais telas (clientes, papel, configurações, estados vazios e versão de celular) estão em `Documentacao-Geral/evidencias/qa-evidence/design/` nas dimensões 320, 390, 768, 1024, 1440 e 1920 pixels.
 
 Hierarquia da tela de orçamento: título e cliente no topo, materiais em largura total, resumo (desconto, validade, prazo, observações) abaixo e uma barra fixa com subtotal, desconto, total e o botão de salvar sempre à vista.
 
@@ -338,7 +338,7 @@ Fluxo: site → `/api` (proxy do Vercel) → API Express → PostgreSQL. O total
 
 ### 5.1 Repositório de prompts (Prompt Ops)
 
-Prompts usados nesta fase. Os textos estão resumidos; o prompt do frontend está completo em `docs/PROMPT_WINDSURF.md`.
+Prompts usados nesta fase. Os textos estão resumidos; o prompt do frontend está completo em `skills/prompts/PROMPT_WINDSURF.md`.
 
 | ID | Objetivo | Contexto informado | Saída esperada | Problemas encontrados |
 |---|---|---|---|---|
@@ -435,4 +435,4 @@ Boas práticas aprendidas: pedir sempre verificação (testes, lint, build); pro
 
 ---
 
-Documentos relacionados: `RELATORIO_SISTEMA.md` (auditoria de 11/11), `RELATORIO_DESIGN_ACESSIBILIDADE.md`, `docs/TESTES.md`, `docs/GUIA_DE_USO.md`, `docs/PUBLICAR.md` e `DEPLOY.md`.
+Documentos relacionados: `docs/relatorios/RELATORIO_SISTEMA.md` (auditoria de 11/11), `docs/relatorios/RELATORIO_DESIGN_ACESSIBILIDADE.md`, `docs/projeto/TESTES.md`, `docs/guias/GUIA_DE_USO.md`, `docs/guias/PUBLICAR.md` e `docs/guias/DEPLOY.md`.

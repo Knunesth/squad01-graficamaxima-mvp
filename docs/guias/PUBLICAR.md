@@ -1,6 +1,6 @@
 # Roteiro para publicar — Gráfica Máxima
 
-Roteiro curto, na ordem em que as coisas precisam acontecer. Os detalhes (segurança, backup, rollback, custos) estão em [DEPLOY.md](../DEPLOY.md).
+Roteiro curto, na ordem em que as coisas precisam acontecer. Os detalhes (segurança, backup, rollback, custos) estão em [DEPLOY.md](DEPLOY.md).
 
 Arquitetura: banco no **Supabase**, API no **Railway**, site no **Netlify**. O site e a API ficam no mesmo endereço: o Netlify repassa `/api/*` para o Railway.
 

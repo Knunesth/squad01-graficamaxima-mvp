@@ -64,7 +64,7 @@ Nenhum arquivo de código da aplicação foi alterado.
 | Frontend | React 19, Vite 8, React Router 7, TanStack Query 5, React Hook Form + Zod, Tailwind 4 | `Grafica-Maxima-FrontEnd/` | ~4.000 linhas JS/JSX, ~4.600 de CSS |
 | Backend | Node.js (CommonJS), Express 5, `pg`, `jsonwebtoken`, `pdfkit`, `node-cron`, `express-rate-limit` | `Grafica-Maxima-Backend/` | ~3.700 linhas |
 | Banco | PostgreSQL 17, 8 migrations SQL versionadas | `Grafica-Maxima-Backend/database/migrations/` | 20 tabelas |
-| Infra | Docker Compose (Postgres local), Railway (API), Netlify (site), Supabase (banco) — preparados, não publicados | raiz, `DEPLOY.md` | — |
+| Infra | Docker Compose (Postgres local), Railway (API), Netlify (site), Supabase (banco) — preparados, não publicados | raiz, `docs/guias/DEPLOY.md` | — |
 
 **Fluxo.** O site chama a API com axios e cookie de sessão. Em produção o site e a API ficam na mesma origem (`/api` por proxy); em desenvolvimento a API fica em `localhost:3301`. O `src/app.js` aplica, nesta ordem: identificador de requisição e log, CORS, bloqueio de escrita vinda de origem desconhecida, leitura de JSON (limite de 100 kB), rotas públicas (`/`, `/health`, `/api/auth`), autenticação e as rotas protegidas.
 
@@ -123,7 +123,7 @@ Não foi verificado: a aplicação rodando no navegador, o passo a passo de inst
 
 ## 6. Testes criados
 
-> **Atualizado:** a lista completa e atual dos testes está em [docs/TESTES.md](docs/TESTES.md). Os números e os testes de "falha esperada" abaixo são da rodada de 11/11/2026 e estão superados.
+> **Atualizado:** a lista completa e atual dos testes está em [docs/TESTES.md](../projeto/TESTES.md). Os números e os testes de "falha esperada" abaixo são da rodada de 11/11/2026 e estão superados.
 
 ### Backend — 189 testes (`Grafica-Maxima-Backend/tests/`)
 
@@ -195,7 +195,7 @@ Severidade: alta, média ou baixa. "Teste" indica onde o comportamento está reg
 |---|---|---|---|
 | A1 | **Orçamento com prazo de entrega não pode ser editado.** A API devolve `prazo_entrega` como data-hora (`2026-12-15T03:00:00.000Z`), a tela reenvia esse valor sem tratar e a API só aceita `AAAA-MM-DD`: responde 422 "Data inválida.". Todos os 36 orçamentos do seed têm prazo, então a demonstração inteira é afetada. | `FrontEnd/src/features/budgets/pages/NewBudgetPage.jsx:397`; `Backend/src/utils/validation.js` (`data`) | Verificado. Teste `todo` em `integration/orcamentos.test.js`. |
 | A2 | **A calculadora de m² nunca grava o item no orçamento.** Ela é renderizada fora das rotas, então não enxerga o número do orçamento aberto e sempre cai na simulação. O endpoint de vínculo funciona, mas é inalcançável pela tela. | `FrontEnd/src/app/App.jsx:46`; `features/calculator/CalculatorM2.jsx:7` | Verificado. Teste `.fails` em `features.test.jsx`; o endpoint é coberto em `integration/operacao.test.js`. |
-| A3 | **Não existe ação de "Finalizar" orçamento.** A tela só alterna entre "Aprovado" e "Não aprovado". Os relatórios contam venda e receita apenas em "Finalizado", então sairão sempre zerados. | `FrontEnd/src/features/budgets/pages/BudgetStatusPage.jsx:27-33` | Verificado. Teste `.fails`. Já constava no `BLOCKERS.md`. |
+| A3 | **Não existe ação de "Finalizar" orçamento.** A tela só alterna entre "Aprovado" e "Não aprovado". Os relatórios contam venda e receita apenas em "Finalizado", então sairão sempre zerados. | `FrontEnd/src/features/budgets/pages/BudgetStatusPage.jsx:27-33` | Verificado. Teste `.fails`. Já constava no `docs/relatorios/BLOCKERS.md`. |
 | A4 | **Requisição de escrita sem corpo responde 500.** No Express 5 o `req.body` fica indefinido quando não há JSON, e os controllers leem `req.body.campo` direto. Afeta login, cadastro e as demais rotas de escrita. A correção é uma linha no `app.js`. | `Backend/src/app.js:35`; `controllers/AuthController.js:14` | Verificado. Teste `todo` em `unit/app.test.js`. |
 | A5 | **Segredos no histórico do git.** O `.env` do backend aparece em quatro commits (`10d4699`, `ca50dde`, `c10dd31`, `d5ca0e5`). O `JWT_SECRET` do `.env` local ainda é igual a um deles. Quem tem acesso ao repositório pode forjar sessões de qualquer ambiente que use esse segredo. | histórico git | Verificado por comparação de hash, sem expor o valor. Não sei qual segredo um ambiente publicado usaria. |
 
@@ -224,7 +224,7 @@ Severidade: alta, média ou baixa. "Teste" indica onde o comportamento está reg
 | A19 | Sair não invalida o token no servidor: um cookie copiado continua válido até expirar (8 h). A coluna `token_version` já permitiria encerrar. | `Backend/src/controllers/AuthController.js` (`logout`) |
 | A20 | Limite de tentativas de login guardado em memória: zera a cada reinício e não é compartilhado entre instâncias. Sem cabeçalhos CSP e HSTS. | `Backend/src/middlewares/loginRateLimiter.js`; `src/app.js` |
 | A21 | Na edição, o nome do item mantido é gravado como veio da requisição; na criação o servidor impõe o nome do catálogo. | `Backend/src/controllers/orcamentoController.js:84-100` |
-| A22 | Repositório pesado: 165 capturas de tela em `qa-evidence/` (27 MB) e arquivos de `tmp/` versionados; o pacote git tem 89 MB. | raiz |
+| A22 | Repositório pesado: 165 capturas de tela em `Documentacao-Geral/evidencias/qa-evidence/` (27 MB) e arquivos de `Documentacao-Geral/historico/arquivos-temporarios/` versionados; o pacote git tem 89 MB. | raiz |
 | A23 | Calculadora ainda usa `alert()`, emojis e cores fixas, fora do padrão visual do resto. | `FrontEnd/src/features/calculator/CalculatorM2.jsx` |
 | A24 | A migration 007 liga a segurança por linha (RLS) em todas as tabelas sem criar políticas. Funciona enquanto a aplicação conectar como dona das tabelas; com outro usuário de banco, todas as consultas voltariam vazias. | `Backend/database/migrations/007_enable_rls.sql` |
 
@@ -256,7 +256,7 @@ A auditoria anterior (`AUDITORIA_PENDENCIAS.md`, não versionada) foi feita sobr
 3. **Trocar o `JWT_SECRET` e a senha do banco** em todo ambiente que tenha usado os valores antigos, e decidir se o histórico será reescrito (A5).
 4. **Ligar um CI** que rode `npm test`, lint e build a cada pull request (A6). Os testes de integração podem usar um serviço PostgreSQL do próprio CI.
 5. **Levar ao cliente as decisões de negócio:** trava de preço (A7), edição de orçamento aprovado (A8), quem pode excluir clientes (A10).
-6. **Limpeza:** remover código morto (A16, A17) e tirar `qa-evidence/` e `tmp/` do repositório (A22).
+6. **Limpeza:** remover código morto (A16, A17) e tirar `Documentacao-Geral/evidencias/qa-evidence/` e `Documentacao-Geral/historico/arquivos-temporarios/` do repositório (A22).
 
 ## 11. Limites desta análise
 

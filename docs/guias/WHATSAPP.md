@@ -156,4 +156,4 @@ A Meta cobra por mensagem de modelo iniciada pela empresa, conforme a categoria 
 
 No Railway, troque `WHATSAPP_MODE=cloud` por `WHATSAPP_MODE=mock` e faça o deploy. O sistema volta a só registrar os envios, sem mandar nada.
 
-Documentos relacionados: [README](../README.md) (seção WhatsApp Cloud API), [DEPLOY.md](../DEPLOY.md) e [PUBLICAR.md](PUBLICAR.md).
+Documentos relacionados: [README](../../README.md) (seção WhatsApp Cloud API), [DEPLOY.md](DEPLOY.md) e [PUBLICAR.md](PUBLICAR.md).

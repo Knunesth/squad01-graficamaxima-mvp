@@ -1,6 +1,6 @@
 # Relatório de testes — Fase 7
 
-> Registro histórico. Para a lista atual de testes e como rodá-los, veja [docs/TESTES.md](docs/TESTES.md).
+> Registro histórico. Para a lista atual de testes e como rodá-los, veja [docs/TESTES.md](../projeto/TESTES.md).
 
 **Executado em 11/11/2026.** Todos os ensaios com banco usaram PostgreSQL local e uma schema temporária aleatória (`phase7_e2e_*` ou equivalente), removida ao final. Não foram acessados nem alterados dados de produção.
 
@@ -29,4 +29,4 @@
 
 ## Observação operacional
 
-A interface não oferece uma ação para marcar orçamento como `Finalizado`, embora os relatórios contem esse status como venda. A pendência está detalhada em [BLOCKERS.md](BLOCKERS.md) e no [guia de uso](docs/GUIA_DE_USO.md). Nenhum monitor externo foi cadastrado; as instruções para consultar `/health` estão em [DEPLOY.md](DEPLOY.md).
+A interface não oferece uma ação para marcar orçamento como `Finalizado`, embora os relatórios contem esse status como venda. A pendência está detalhada em [BLOCKERS.md](BLOCKERS.md) e no [guia de uso](../guias/GUIA_DE_USO.md). Nenhum monitor externo foi cadastrado; as instruções para consultar `/health` estão em [DEPLOY.md](../guias/DEPLOY.md).

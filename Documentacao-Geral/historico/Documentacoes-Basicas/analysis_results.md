@@ -146,7 +146,7 @@ erDiagram
 | Rotas duplicadas com/sem `/api` | [configuracoesRoutes.js](file:///c:/Users/kauat/OneDrive/Documentos/UCB/2%C2%B0%20Semestre/residencia/grafica-maxima/squad01-graficamaxima-mvp/Grafica-Maxima-Backend/src/routes/configuracoesRoutes.js#L45-L46) | Cada rota é registrada 2x para contornar bugs |
 | `nodemon` como dependency de produção | [package.json](file:///c:/Users/kauat/OneDrive/Documentos/UCB/2%C2%B0%20Semestre/residencia/grafica-maxima/squad01-graficamaxima-mvp/Grafica-Maxima-Backend/package.json#L15) | Deveria ser `devDependency` |
 | CORS fixo para `localhost:5173` | [server.js](file:///c:/Users/kauat/OneDrive/Documentos/UCB/2%C2%B0%20Semestre/residencia/grafica-maxima/squad01-graficamaxima-mvp/Grafica-Maxima-Backend/server.js#L14) | Não permite deploy em produção |
-| Comentários `//` no `.env` | [.env](file:///c:/Users/kauat/OneDrive/Documentos/UCB/2%C2%B0%20Semestre/residencia/grafica-maxima/squad01-graficamaxima-mvp/Grafica-Maxima-Backend/.env#L1) | `.env` usa `#` para comentários, `//` é interpretado como parte do valor |
+| Comentários `Documentacao-Geral/historico/Documentacoes-Basicas/` no `.env` | [.env](file:///c:/Users/kauat/OneDrive/Documentos/UCB/2%C2%B0%20Semestre/residencia/grafica-maxima/squad01-graficamaxima-mvp/Grafica-Maxima-Backend/.env#L1) | `.env` usa `#` para comentários, `Documentacao-Geral/historico/Documentacoes-Basicas/` é interpretado como parte do valor |
 | Preços persistidos em JSON no filesystem | [precos.json](file:///c:/Users/kauat/OneDrive/Documentos/UCB/2%C2%B0%20Semestre/residencia/grafica-maxima/squad01-graficamaxima-mvp/Grafica-Maxima-Backend/src/services/precos.json) | Mistura de persistência (DB + arquivo), risco de perda em deploy |
 | Race condition na inicialização do DB | [db.js](file:///c:/Users/kauat/OneDrive/Documentos/UCB/2%C2%B0%20Semestre/residencia/grafica-maxima/squad01-graficamaxima-mvp/Grafica-Maxima-Backend/src/config/db.js#L56-L61) | Se query chegar antes do pool estar pronto, usa `setTimeout(500ms)` como workaround |
 | Rotas/arquivos vazios no backend | Vários | `financeiroRoutes.js`, `pedidosRoutes.js`, `produtosRoutes.js`, `DashBoardController.js`, `Orcamento.js` — arquivos sem tamanho reportado |
@@ -221,7 +221,7 @@ A documentação PDF (21 páginas de apresentação) descreve um sistema **mais 
 5. **Dinamizar o Dashboard** — fazer cards consumirem dados reais via API
 6. **Unificar persistência** — migrar `precos.json` para o banco de dados
 7. **Adicionar testes** — pelo menos para os cálculos de m² e criação de orçamentos
-8. **Corrigir `.env`** — trocar `//` por `#` nos comentários
+8. **Corrigir `.env`** — trocar `Documentacao-Geral/historico/Documentacoes-Basicas/` por `#` nos comentários
 9. **Remover rotas duplicadas** `/configuracoes` e `/api/configuracoes`
 
 ### 🟢 Melhorias (Futuro)

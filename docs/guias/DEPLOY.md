@@ -2,7 +2,7 @@
 
 ## Estado
 
-Este documento descreve a implantação preparada para o MVP. **O sistema ainda não está publicado.** Nenhum projeto, serviço, banco ou admin de produção foi criado. Consulte [BLOCKERS.md](BLOCKERS.md) antes de retomar.
+Este documento descreve a implantação preparada para o MVP. **O sistema ainda não está publicado.** Nenhum projeto, serviço, banco ou admin de produção foi criado. Consulte [BLOCKERS.md](../relatorios/BLOCKERS.md) antes de retomar.
 
 Arquitetura escolhida:
 
@@ -52,7 +52,7 @@ Depois de disponibilizar tokens na sessão de CLI (`SUPABASE_ACCESS_TOKEN`, `RAI
 1. Liste as organizações e projetos Supabase. Reuse o projeto da aplicação se existir; senão crie somente um na organização existente, em `sa-east-1`. Gere senha Postgres aleatória de pelo menos 32 caracteres seguros para URL, configure-a via CLI/API do Supabase e mantenha-a somente no segredo Railway.
 2. Copie do painel a URL direta ou do pooler de sessão. Rode `npm run migrate` no backend apontado para produção duas vezes. O runner próprio aplica as migrations SQL versionadas `001`–`008` e registra cada arquivo em `schema_migrations`.
 3. Verifique no projeto Supabase: Data API desligada, exposição automática de tabelas desligada, RLS automático ligado. A migration `007` habilita RLS nas 19 tabelas da aplicação, sem policies permissivas; `schema_migrations` é interna e fica excluída. Confirme também que as tabelas futuras recebam RLS.
-4. Configure as variáveis Railway descritas acima, confira uma réplica, vincule somente o projeto Railway existente sem usar `--new`, e faça upload direto da pasta `Grafica-Maxima-Backend` com `railway up`. `railway.json` roda migrations e healthcheck. Ative o domínio Railway padrão e registre a URL em `DEPLOY_LOG.md`, sem segredos.
+4. Configure as variáveis Railway descritas acima, confira uma réplica, vincule somente o projeto Railway existente sem usar `--new`, e faça upload direto da pasta `Grafica-Maxima-Backend` com `railway up`. `railway.json` roda migrations e healthcheck. Ative o domínio Railway padrão e registre a URL em `docs/relatorios/DEPLOY_LOG.md`, sem segredos.
 5. Atualize `netlify.toml` com a regra proxy da API usando o domínio real Railway. Rode `npm ci`, `npm run lint`, `npm run build` e procure segredos no `dist/`. Vincule/crie o site Netlify e faça deploy da pasta `dist` com `netlify deploy --prod --dir=dist`. Não conecte repositório Git nem faça push.
 6. Antes do upload, confira a lista de arquivos: Railway envia somente o contexto do backend filtrado por `.railwayignore`; Netlify publica somente `Grafica-Maxima-FrontEnd/dist`. Os PDFs locais em `docs/`, `.env`, dumps, logs e dependências locais não entram nesses pacotes.
 7. Faça o smoke test no endereço Netlify: sessão/login/logout, CRUD de cliente e orçamento, status Finalizado, PDF, cálculo por m², materiais, dashboard, papéis, relatórios e WhatsApp mock. Crie e remova o atendente temporário e os demais registros de teste. Verifique CORS, cookies `Secure`/`HttpOnly`/`SameSite=Strict` e rate limit atrás do proxy.

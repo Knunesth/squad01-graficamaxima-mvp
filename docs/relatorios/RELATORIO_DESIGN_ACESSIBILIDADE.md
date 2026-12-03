@@ -12,24 +12,24 @@ As capturas foram feitas com seed de demonstração em schema PostgreSQL tempor�
 
 | Tela ou estado | Antes (390×844 ou desktop) | Depois (390×844 ou desktop) |
 |---|---|---|
-| Login | [390×844](qa-evidence/design/antes/login__390x844.png) | [390×844](qa-evidence/design/depois/login__390x844.png) |
-| Cadastro | [390×844](qa-evidence/design/antes/cadastro__390x844.png) | [390×844](qa-evidence/design/depois/cadastro__390x844.png) |
-| Dashboard | [1440×900](qa-evidence/design/antes/dashboard__1440x900.png) | [1440×900](qa-evidence/design/depois/dashboard__1440x900.png) |
-| Lista de orçamentos | [390×844](qa-evidence/design/antes/orcamentos__390x844.png) | [390×844](qa-evidence/design/depois/orcamentos__390x844.png) |
-| Orçamentos sem resultados | [390×844](qa-evidence/design/antes/orcamentos-vazio__390x844.png) | [390×844](qa-evidence/design/depois/orcamentos-vazio__390x844.png) |
-| Escolha para novo orçamento | [390×844](qa-evidence/design/antes/novo-orcamento__390x844.png) | [390×844](qa-evidence/design/depois/novo-orcamento__390x844.png) |
-| Localizar cliente para orçamento | [390×844](qa-evidence/design/antes/buscar-cliente-orcamento__390x844.png) | [390×844](qa-evidence/design/depois/buscar-cliente-orcamento__390x844.png) |
-| Cadastro de cliente no fluxo de orçamento | [390×844](qa-evidence/design/antes/novo-cliente-orcamento__390x844.png) | [390×844](qa-evidence/design/depois/novo-cliente-orcamento__390x844.png) |
-| Montagem do orçamento | [390×844](qa-evidence/design/antes/montar-orcamento__390x844.png) | [390×844](qa-evidence/design/depois/montar-orcamento__390x844.png) |
-| Edição de orçamento | [390×844](qa-evidence/design/antes/editar-orcamento__390x844.png) | [390×844](qa-evidence/design/depois/editar-orcamento__390x844.png) |
-| Detalhe do orçamento | [390×844](qa-evidence/design/antes/detalhe-orcamento__390x844.png) | [390×844](qa-evidence/design/depois/detalhe-orcamento__390x844.png) |
-| Clientes | [390×844](qa-evidence/design/antes/clientes__390x844.png) | [390×844](qa-evidence/design/depois/clientes__390x844.png) |
-| Catálogo | [390×844](qa-evidence/design/antes/catalogo__390x844.png) | [390×844](qa-evidence/design/depois/catalogo__390x844.png) |
-| Configurações | [390×844](qa-evidence/design/antes/configuracoes__390x844.png) | [390×844](qa-evidence/design/depois/configuracoes__390x844.png) |
-| Relatórios | [390×844](qa-evidence/design/antes/relatorios__390x844.png) | [390×844](qa-evidence/design/depois/relatorios__390x844.png) |
-| Usuários | [390×844](qa-evidence/design/antes/usuarios__390x844.png) | [390×844](qa-evidence/design/depois/usuarios__390x844.png) |
-| Calculadora aberta | [390×844](qa-evidence/design/antes/calculadora-aberta__390x844.png) | [390×844](qa-evidence/design/depois/calculadora-aberta__390x844.png) |
-| Edição de material (modal) | [390×844](qa-evidence/design/antes/modal-material__390x844.png) | [390×844](qa-evidence/design/depois/modal-material__390x844.png) |
+| Login | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/login__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/login__390x844.png) |
+| Cadastro | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/cadastro__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/cadastro__390x844.png) |
+| Dashboard | [1440×900](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/dashboard__1440x900.png) | [1440×900](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/dashboard__1440x900.png) |
+| Lista de orçamentos | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/orcamentos__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/orcamentos__390x844.png) |
+| Orçamentos sem resultados | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/orcamentos-vazio__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/orcamentos-vazio__390x844.png) |
+| Escolha para novo orçamento | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/novo-orcamento__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/novo-orcamento__390x844.png) |
+| Localizar cliente para orçamento | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/buscar-cliente-orcamento__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/buscar-cliente-orcamento__390x844.png) |
+| Cadastro de cliente no fluxo de orçamento | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/novo-cliente-orcamento__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/novo-cliente-orcamento__390x844.png) |
+| Montagem do orçamento | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/montar-orcamento__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/montar-orcamento__390x844.png) |
+| Edição de orçamento | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/editar-orcamento__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/editar-orcamento__390x844.png) |
+| Detalhe do orçamento | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/detalhe-orcamento__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/detalhe-orcamento__390x844.png) |
+| Clientes | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/clientes__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/clientes__390x844.png) |
+| Catálogo | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/catalogo__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/catalogo__390x844.png) |
+| Configurações | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/configuracoes__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/configuracoes__390x844.png) |
+| Relatórios | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/relatorios__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/relatorios__390x844.png) |
+| Usuários | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/usuarios__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/usuarios__390x844.png) |
+| Calculadora aberta | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/calculadora-aberta__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/calculadora-aberta__390x844.png) |
+| Edição de material (modal) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/modal-material__390x844.png) | [390×844](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/modal-material__390x844.png) |
 
 O menu lateral passou a ser recolhível em telas pequenas; tabelas e planilhas mantêm a rolagem dentro do componente e podem receber foco pelo teclado. Formulários de cliente ganharam teclados/autopreenchimento apropriados para telefone, e-mail e CPF/CNPJ. A calculadora agora usa `<dialog>` nativo, com Escape, confinamento de foco do navegador e retorno ao acionador. Os gráficos de receita têm uma tabela textual equivalente.
 
@@ -43,9 +43,9 @@ Contraste calculado pela fórmula WCAG para os pares de tokens usados em texto s
 
 ## Resultados de acessibilidade
 
-O axe foi executado em Chromium. A versão anterior foi avaliada em 18 estados na largura 390 px: 18 violações no total — 2 críticas e 16 sérias. As categorias encontradas foram contraste (14), rótulo ausente (1), nome de select ausente (1) e região rolável sem foco de teclado (2). O resumo está em [axe-baseline-390.json](qa-evidence/design/antes/axe-baseline-390.json).
+O axe foi executado em Chromium. A versão anterior foi avaliada em 18 estados na largura 390 px: 18 violações no total — 2 críticas e 16 sérias. As categorias encontradas foram contraste (14), rótulo ausente (1), nome de select ausente (1) e região rolável sem foco de teclado (2). O resumo está em [axe-baseline-390.json](../../Documentacao-Geral/evidencias/qa-evidence/design/antes/axe-baseline-390.json).
 
-Depois, o axe avaliou 108 combinações de tela/estado e largura: **0 violações críticas, sérias, moderadas ou menores**. Não houve overflow horizontal entre 320 e 1920 px. Os resultados e seletores avaliados estão em [qa-summary.json](qa-evidence/design/depois/qa-summary.json).
+Depois, o axe avaliou 108 combinações de tela/estado e largura: **0 violações críticas, sérias, moderadas ou menores**. Não houve overflow horizontal entre 320 e 1920 px. Os resultados e seletores avaliados estão em [qa-summary.json](../../Documentacao-Geral/evidencias/qa-evidence/design/depois/qa-summary.json).
 
 Foram automatizados sete fluxos por teclado: login; criar cliente; localizar o cliente e criar orçamento; mudar o status; gerar relatório; enviar relatório no modo mock; e abrir/fechar o menu móvel e a calculadora com Escape e retorno de foco.
 
@@ -80,7 +80,7 @@ FCP ficou em aproximadamente 640–644 ms e CLS entre 0,0001 e 0,0003. O Lightho
 
 ## Reuso do QA
 
-O script [qa-a11y.js](Grafica-Maxima-FrontEnd/scripts/qa-a11y.js) não contém segredos. Ele aceita somente `DATABASE_URL` em loopback, cria um schema aleatório, roda migrations e seed fictício, sobe API/Vite localmente, executa axe/Lighthouse/teclado, grava screenshots e remove o schema ao encerrar. Para reproduzir no PowerShell:
+O script [qa-a11y.js](../../Grafica-Maxima-FrontEnd/scripts/qa-a11y.js) não contém segredos. Ele aceita somente `DATABASE_URL` em loopback, cria um schema aleatório, roda migrations e seed fictício, sobe API/Vite localmente, executa axe/Lighthouse/teclado, grava screenshots e remove o schema ao encerrar. Para reproduzir no PowerShell:
 
 ```powershell
 cd Grafica-Maxima-FrontEnd

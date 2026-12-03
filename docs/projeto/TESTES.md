@@ -1,6 +1,6 @@
 # Testes — Gráfica Máxima
 
-Documento único sobre os testes do sistema. Substitui a seção 6 do [RELATORIO_SISTEMA.md](../RELATORIO_SISTEMA.md); o [RELATORIO_TESTES.md](../RELATORIO_TESTES.md) continua como registro histórico da Fase 7.
+Documento único sobre os testes do sistema. Substitui a seção 6 do [RELATORIO_SISTEMA.md](../relatorios/RELATORIO_SISTEMA.md); o [RELATORIO_TESTES.md](../relatorios/RELATORIO_TESTES.md) continua como registro histórico da Fase 7.
 
 Atualizado em 17/11/2026.
 
@@ -94,13 +94,13 @@ Pasta `Grafica-Maxima-FrontEnd/tests/`. A API é substituída por dublês; o rot
 
 ## Ponta a ponta (Fase 7)
 
-`npm run e2e:phase7`, com PostgreSQL local e schema temporário. Recusa conexões fora de loopback e cria e remove o schema. Cobre a importação dos seis modelos CSV (inclusive `--dry-run` e repetição sem duplicar), troca e reset de senha com queda das sessões antigas, recuperação dos relatórios atrasados sem duplicar envios, `/health` nos estados com e sem agendador e o logger sem dados pessoais. Detalhes em [RELATORIO_TESTES.md](../RELATORIO_TESTES.md).
+`npm run e2e:phase7`, com PostgreSQL local e schema temporário. Recusa conexões fora de loopback e cria e remove o schema. Cobre a importação dos seis modelos CSV (inclusive `--dry-run` e repetição sem duplicar), troca e reset de senha com queda das sessões antigas, recuperação dos relatórios atrasados sem duplicar envios, `/health` nos estados com e sem agendador e o logger sem dados pessoais. Detalhes em [RELATORIO_TESTES.md](../relatorios/RELATORIO_TESTES.md).
 
 ## O que os testes não cobrem
 
 - Envio real pelo WhatsApp: só o modo simulado e a chamada à API com rede falsa.
-- Backup e restauração com `pg_dump` real contra produção; ver [RESTAURACAO.md](../Grafica-Maxima-Backend/docs/RESTAURACAO.md).
+- Backup e restauração com `pg_dump` real contra produção; ver [RESTAURACAO.md](../../Grafica-Maxima-Backend/docs/RESTAURACAO.md).
 - A migration `007_enable_rls.sql` não roda no teste ponta a ponta, porque altera o schema `public`.
-- Ambiente publicado (Railway, Vercel, Supabase): nenhum teste automatizado; a conferência é manual, pelo roteiro de [PUBLICAR.md](PUBLICAR.md).
+- Ambiente publicado (Railway, Vercel, Supabase): nenhum teste automatizado; a conferência é manual, pelo roteiro de [PUBLICAR.md](../guias/PUBLICAR.md).
 - Navegador de verdade: os testes do frontend usam jsdom; não há testes de ponta a ponta no navegador.
 - Desempenho e carga.
