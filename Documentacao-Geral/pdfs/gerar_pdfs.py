@@ -13,7 +13,7 @@ S = "Documentacao-Geral/skills"
 PDFS = {
     "01_Projeto_e_Transparencia": ("O projeto", [f"{D}/projeto/DOCUMENTACAO_DO_PROJETO.md", f"{D}/TRANSPARENCIA.md"]),
     "02_Codigo": ("Documentação do código", [f"{D}/projeto/DOCUMENTACAO_DO_CODIGO.md"]),
-    "03_Guias": ("Guias de uso, instalação e publicação", [f"{D}/guias/GUIA_DE_USO.md", f"{D}/guias/EXECUCAO_LOCAL.md", "variaveis-de-ambiente/README.md", f"{D}/guias/MUDAR_PARA_CONTA_DA_GRAFICA.md", f"{D}/guias/PUBLICAR.md", f"{D}/guias/DEPLOY.md", f"{D}/guias/WHATSAPP.md"]),
+    "03_Guias": ("Guias de uso, instalação e publicação", [f"{D}/guias/GUIA_DE_USO.md", f"{D}/guias/EXECUCAO_LOCAL.md", "variaveis-de-ambiente/README.md", f"{D}/guias/PUBLICAR.md", f"{D}/guias/DEPLOY.md", f"{D}/guias/WHATSAPP.md"]),
     "04_Testes_e_Relatorios": ("Testes e relatórios", [f"{D}/projeto/TESTES.md", f"{D}/relatorios/RELATORIO_SISTEMA.md", f"{D}/relatorios/RELATORIO_TESTES.md", f"{D}/relatorios/RELATORIO_DESIGN_ACESSIBILIDADE.md", f"{D}/relatorios/DEPLOY_LOG.md", f"{D}/relatorios/BLOCKERS.md", f"{D}/projeto/PRIVACIDADE_RASCUNHO.md"]),
     "05_Prompts_e_Treinamento": ("Prompts e treinamento", [f"{S}/prompts/README.md", *sorted(p.relative_to(RAIZ).as_posix() for p in (RAIZ / S / "prompts").glob("PRM-*.md")), f"{S}/prompts/FALHAS.md", f"{S}/prompts/PROMPT_WINDSURF.md", f"{S}/treinamento/ROTEIRO_DE_ESTUDO.md"]),
 }

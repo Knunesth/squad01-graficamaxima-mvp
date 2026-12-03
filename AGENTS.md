@@ -9,7 +9,6 @@ Leia os arquivos Markdown abaixo para ter a base do projeto. PDFs são para pess
 | Requisitos e arquitetura | [DOCUMENTACAO_DO_PROJETO.md](Documentacao-Geral/docs/projeto/DOCUMENTACAO_DO_PROJETO.md) |
 | O que cada arquivo faz | [DOCUMENTACAO_DO_CODIGO.md](Documentacao-Geral/docs/projeto/DOCUMENTACAO_DO_CODIGO.md) |
 | O que falta ou não foi testado | [TRANSPARENCIA.md](Documentacao-Geral/docs/TRANSPARENCIA.md) |
-| Mudar para o GitHub e a hospedagem da gráfica | [MUDAR_PARA_CONTA_DA_GRAFICA.md](Documentacao-Geral/docs/guias/MUDAR_PARA_CONTA_DA_GRAFICA.md) |
 | Rodar e publicar | [guias](Documentacao-Geral/docs/guias/) |
 | Prompts já usados | [skills/prompts](Documentacao-Geral/skills/prompts/README.md) |
 

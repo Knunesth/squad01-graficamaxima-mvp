@@ -6,7 +6,7 @@ Para apresentar, imprimir e compartilhar. **A fonte são os arquivos Markdown:**
 |---|---|
 | [01_Projeto_e_Transparencia.pdf](01_Projeto_e_Transparencia.pdf) | Problema, requisitos, arquitetura, o que funciona e o que não foi verificado |
 | [02_Codigo.pdf](02_Codigo.pdf) | O que cada arquivo do código faz |
-| [03_Guias.pdf](03_Guias.pdf) | Uso, instalação, variáveis de ambiente, mudança de conta e publicação |
+| [03_Guias.pdf](03_Guias.pdf) | Uso, instalação, variáveis de ambiente e publicação |
 | [04_Testes_e_Relatorios.pdf](04_Testes_e_Relatorios.pdf) | Testes e relatórios datados |
 | [05_Prompts_e_Treinamento.pdf](05_Prompts_e_Treinamento.pdf) | Prompts usados com IA, falhas e roteiro de estudo |
 | [06_Entrega_Final_Item_1.pdf](06_Entrega_Final_Item_1.pdf) | Documento do item 1 da entrega final |
