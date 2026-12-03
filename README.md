@@ -26,11 +26,12 @@ As senhas são armazenadas com scrypt. Cadastros públicos criam somente contas 
 
 ## Executar do zero no Windows
 
+Os modelos dos arquivos `.env` estão em [`variaveis-de-ambiente/README.md`](variaveis-de-ambiente/README.md): peça à IA para criar os arquivos (ou crie à mão) e preencha as chaves você mesmo.
+
 Na raiz do repositório:
 
 ```powershell
-Copy-Item .env.example .env -Force
-Copy-Item Grafica-Maxima-Backend/.env.example Grafica-Maxima-Backend/.env -Force
+# Antes: crie os arquivos .env conforme variaveis-de-ambiente/README.md
 notepad .env
 notepad Grafica-Maxima-Backend/.env
 docker compose up -d postgres
@@ -51,7 +52,6 @@ Em outro terminal:
 ```powershell
 Set-Location Grafica-Maxima-FrontEnd
 npm ci
-Copy-Item .env.example .env -Force
 npm run dev
 ```
 

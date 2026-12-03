@@ -2,8 +2,8 @@
 
 ## Com Docker Desktop
 
-1. Na raiz do projeto, copie `.env.example` para `.env` e substitua `POSTGRES_PASSWORD`.
-2. Copie `Grafica-Maxima-Backend/.env.example` para `Grafica-Maxima-Backend/.env`. Use a mesma senha na `DATABASE_URL`, configure um `JWT_SECRET` aleatório com pelo menos 32 caracteres e defina senhas fortes para `ADMIN_PASSWORD` e `ATTENDANT_PASSWORD`.
+1. Na raiz do projeto, crie o `.env` conforme `variaveis-de-ambiente/README.md` e preencha `POSTGRES_PASSWORD`.
+2. Crie, conforme o mesmo documento, `Grafica-Maxima-Backend/.env`. Use a mesma senha na `DATABASE_URL`, configure um `JWT_SECRET` aleatório com pelo menos 32 caracteres e defina senhas fortes para `ADMIN_PASSWORD` e `ATTENDANT_PASSWORD`.
 3. Na raiz do projeto:
 
    ```powershell
@@ -11,7 +11,7 @@
    docker compose ps
    ```
 
-   O Compose publica o PostgreSQL na porta `55432` do Windows para coexistir com uma instalação local na porta `5432`. O `.env.example` do backend já aponta para essa porta.
+   O Compose publica o PostgreSQL na porta `55432` do Windows para coexistir com uma instalação local na porta `5432`. O bloco do backend já aponta para essa porta.
 
 4. Em um terminal:
 
@@ -30,7 +30,6 @@
    ```powershell
    Set-Location Grafica-Maxima-FrontEnd
    npm ci
-   Copy-Item .env.example .env -Force
    npm run dev
    ```
 

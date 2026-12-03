@@ -422,8 +422,7 @@ O guia principal é o [README.md](../../../README.md); a alternativa com Postgre
 Passo a passo (Windows, PowerShell), na raiz do repositório:
 
 ```powershell
-Copy-Item .env.example .env -Force
-Copy-Item Grafica-Maxima-Backend/.env.example Grafica-Maxima-Backend/.env -Force
+# Antes: crie os arquivos .env conforme variaveis-de-ambiente/README.md
 docker compose up -d postgres
 ```
 
@@ -442,7 +441,6 @@ E, em outro terminal, o frontend:
 ```powershell
 Set-Location Grafica-Maxima-FrontEnd
 npm ci
-Copy-Item .env.example .env -Force
 npm run dev
 ```
 

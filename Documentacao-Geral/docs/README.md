@@ -9,6 +9,7 @@ Tudo o que explica o sistema Gráfica Máxima: o que ele faz, como funciona, com
 | Documento | Conteúdo |
 |---|---|
 | [projeto/DOCUMENTACAO_DO_PROJETO.md](projeto/DOCUMENTACAO_DO_PROJETO.md) | Problema, personas, requisitos, regras de negócio, arquitetura e entregáveis |
+| [projeto/DOCUMENTACAO_DO_CODIGO.md](projeto/DOCUMENTACAO_DO_CODIGO.md) | O que cada arquivo do código faz |
 | [projeto/TESTES.md](projeto/TESTES.md) | Testes: o que cobrem e como rodar |
 | [projeto/PRIVACIDADE_RASCUNHO.md](projeto/PRIVACIDADE_RASCUNHO.md) | Rascunho do aviso de privacidade |
 
@@ -19,6 +20,7 @@ Tudo o que explica o sistema Gráfica Máxima: o que ele faz, como funciona, com
 | [guias/GUIA_DE_USO.md](guias/GUIA_DE_USO.md) | Usar o sistema no dia a dia |
 | [guias/EXECUCAO_LOCAL.md](guias/EXECUCAO_LOCAL.md) | Rodar no computador |
 | [guias/DEPLOY.md](guias/DEPLOY.md) e [guias/PUBLICAR.md](guias/PUBLICAR.md) | Publicar |
+| [guias/MUDAR_PARA_CONTA_DA_GRAFICA.md](guias/MUDAR_PARA_CONTA_DA_GRAFICA.md) | Levar o projeto para a conta da gráfica |
 | [guias/WHATSAPP.md](guias/WHATSAPP.md) | Ativar o envio real pelo WhatsApp |
 
 ## Relatórios

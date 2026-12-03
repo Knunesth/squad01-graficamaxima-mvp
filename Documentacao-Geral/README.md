@@ -10,7 +10,7 @@ Tudo o que explica o projeto. **Nada desta pasta é necessário para o sistema f
 | [skills/](skills/README.md) | Prompts usados com IA e material de treinamento |
 | [entregas/](entregas) | Entrega parcial RiseUp, imagens e documento da entrega final |
 | [apresentacoes/](apresentacoes) | Apresentação original e pitch em PowerPoint |
-| [pdfs/](pdfs) | Documentação completa e do código em PDF (24/11) |
+| [pdfs/](pdfs/README.md) | Documentação em PDF, para apresentar e compartilhar |
 | [evidencias/](evidencias) | Capturas de tela e relatórios de acessibilidade |
 | [historico/](historico) | Análise inicial, documentos antigos, dumps do MySQL e arquivos temporários |
 

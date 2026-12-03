@@ -3,8 +3,8 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:?Copie .env.example para .env}
-      POSTGRES_USER: ${POSTGRES_USER:?Copie .env.example para .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Crie o .env conforme variaveis-de-ambiente/README.md}
+      POSTGRES_USER: ${POSTGRES_USER:?Crie o .env conforme variaveis-de-ambiente/README.md}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD em .env}
       TZ: America/Sao_Paulo
     ports:

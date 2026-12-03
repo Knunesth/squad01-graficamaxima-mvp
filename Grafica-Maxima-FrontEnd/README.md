@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-A API padrão é `http://localhost:3301`. Configure `VITE_API_URL` em `.env.local` para usar outro endereço. A autenticação usa a sessão do backend; não há dados fictícios embutidos na aplicação.
+A API padrão é `http://localhost:3301`. O modelo está em [`variaveis-de-ambiente`](../variaveis-de-ambiente/README.md). Configure `VITE_API_URL` em `.env` ou `.env.local` para usar outro endereço. A autenticação usa a sessão do backend; não há dados fictícios embutidos na aplicação.
 
 ```sh
 npm run lint
