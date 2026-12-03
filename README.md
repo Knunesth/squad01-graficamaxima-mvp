@@ -6,11 +6,9 @@ Aplicação para administrar clientes e orçamentos de uma gráfica, com geraç�
 
 | Pasta | O que tem |
 |---|---|
-| [`Grafica-Maxima-Backend/`](Grafica-Maxima-Backend/) | API, banco (migrations), scripts e testes |
-| [`Grafica-Maxima-FrontEnd/`](Grafica-Maxima-FrontEnd/) | Site em React e testes |
-| [`docs/`](docs/README.md) | Documentação do projeto, guias, relatórios e [transparência](docs/TRANSPARENCIA.md) |
-| [`skills/`](skills/README.md) | Prompts usados com IA e material de treinamento da equipe |
-| [`Documentacao-Geral/`](Documentacao-Geral/README.md) | Entregas, apresentações, evidências e histórico: nada aqui é necessário para o sistema funcionar |
+| [`Grafica-Maxima-Backend/`](Grafica-Maxima-Backend) | API, banco (migrations), scripts e testes |
+| [`Grafica-Maxima-FrontEnd/`](Grafica-Maxima-FrontEnd) | Site em React e testes |
+| [`Documentacao-Geral/`](Documentacao-Geral/README.md) | [Documentação](Documentacao-Geral/docs/README.md), [transparência](Documentacao-Geral/docs/TRANSPARENCIA.md), [prompts e treinamento](Documentacao-Geral/skills/README.md), entregas, apresentações e histórico. Nada aqui é necessário para o sistema funcionar |
 
 ## Usuários e acesso
 
@@ -59,9 +57,9 @@ npm run dev
 
 Acesse `http://localhost:5173`. O backend fica em `http://localhost:3301`. O seed cria usuários de demonstração, seis clientes, materiais, preços e 36 orçamentos de três meses. Use as credenciais configuradas no `.env` do backend.
 
-O guia [`docs/guias/EXECUCAO_LOCAL.md`](docs/guias/EXECUCAO_LOCAL.md) explica a alternativa com PostgreSQL instalado localmente e os scripts de validação.
+O guia [`Documentacao-Geral/docs/guias/EXECUCAO_LOCAL.md`](Documentacao-Geral/docs/guias/EXECUCAO_LOCAL.md) explica a alternativa com PostgreSQL instalado localmente e os scripts de validação.
 
-O estado e o procedimento de hospedagem estão em [`docs/guias/DEPLOY.md`](docs/guias/DEPLOY.md); a implantação segue bloqueada até as autenticações e verificações listadas em [`docs/relatorios/BLOCKERS.md`](docs/relatorios/BLOCKERS.md).
+O estado e o procedimento de hospedagem estão em [`Documentacao-Geral/docs/guias/DEPLOY.md`](Documentacao-Geral/docs/guias/DEPLOY.md); a implantação segue bloqueada até as autenticações e verificações listadas em [`Documentacao-Geral/docs/relatorios/BLOCKERS.md`](Documentacao-Geral/docs/relatorios/BLOCKERS.md).
 
 ## Banco e migrations
 
@@ -79,7 +77,7 @@ O backend persiste snapshots por semana/mês, compara com o período anterior e 
 
 O envio usa a API oficial da Meta e mensagens modelo (`template`), sem automação por WhatsApp Web. Sem credenciais, o modo mock registra o envio no banco e escreve a mensagem no log; não envia uma mensagem real. A tela administrativa permite cadastrar/remover destinatários. O número padrão pode vir de `WHATSAPP_DEFAULT_RECIPIENT`.
 
-Para ativar a entrega real, siga o tutorial completo em [`docs/guias/WHATSAPP.md`](docs/guias/WHATSAPP.md). Em resumo:
+Para ativar a entrega real, siga o tutorial completo em [`Documentacao-Geral/docs/guias/WHATSAPP.md`](Documentacao-Geral/docs/guias/WHATSAPP.md). Em resumo:
 
 1. Configure um app da Meta com WhatsApp Cloud API, número habilitado e token com permissão de envio.
 2. Cadastre e aguarde aprovação de um template de mensagem no WhatsApp Manager.
@@ -102,7 +100,7 @@ Envios e falhas ficam registrados em `relatorio_envio`. Falhas transitórias de 
 - Frontend: `npm run dev`, `npm run build`, `npm run lint`.
 - Testes do backend: `npm test` roda os testes unitários, sem banco. `npm run test:integration` exercita a API contra um PostgreSQL local indicado em `TEST_DATABASE_URL` (só aceita loopback e usa um schema temporário, removido ao final). `npm run test:all` roda tudo e `npm run test:coverage` mostra a cobertura.
 - Testes do frontend: `npm test` (Vitest + Testing Library), na pasta `Grafica-Maxima-FrontEnd/tests/`.
-- Visão geral do sistema, resultados e achados: [RELATORIO_SISTEMA.md](docs/relatorios/RELATORIO_SISTEMA.md).
+- Visão geral do sistema, resultados e achados: [RELATORIO_SISTEMA.md](Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md).
 - E2E local: com banco, backend e frontend ativos, rode `node scripts/e2e-connection.js` na pasta do backend. O roteiro testa login, clientes, orçamento, status, PDF, cálculo por m², dashboard, relatórios, bloqueio de atendentes e envio mock.
 - O backend não possui transpilação; `npm run build` verifica a sintaxe dos arquivos JavaScript.
 

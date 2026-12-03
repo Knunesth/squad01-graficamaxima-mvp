@@ -210,13 +210,13 @@ Hierarquia da tela de orçamento: título e cliente no topo, materiais em largur
 | Rota | Tela | Quem acessa |
 |---|---|---|
 | `/login`, `/cadastro` | Acesso | Visitante |
-| `/` | Dashboard | Logado |
+| `Documentacao-Geral/docs//` | Dashboard | Logado |
 | `/orcamentos` | Lista e filtros | Logado |
 | `/orcamentos/novo` → `/cliente` → `/cadastro` → `/producao` | Escolha do cliente e montagem | Logado |
 | `/orcamentos/:id/editar` | Edição | Logado |
 | `/status-orcamento/:id` | Detalhe, status e PDF | Logado |
 | `/clientes`, `/papel`, `/configuracao` | Cadastros e preços | Logado (alterar: admin) |
-| `/relatorios`, `/usuarios` | Relatórios e contas | Somente admin |
+| `Documentacao-Geral/docs//relatorios`, `/usuarios` | Relatórios e contas | Somente admin |
 
 Quem não tem permissão volta ao dashboard, e o menu nem mostra o atalho.
 
@@ -338,7 +338,7 @@ Fluxo: site → `/api` (proxy do Vercel) → API Express → PostgreSQL. O total
 
 ### 5.1 Repositório de prompts (Prompt Ops)
 
-Prompts usados nesta fase. Os textos estão resumidos; o prompt do frontend está completo em `skills/prompts/PROMPT_WINDSURF.md`.
+Prompts usados nesta fase. Os textos estão resumidos; o prompt do frontend está completo em `Documentacao-Geral/skills/prompts/PROMPT_WINDSURF.md`.
 
 | ID | Objetivo | Contexto informado | Saída esperada | Problemas encontrados |
 |---|---|---|---|---|
@@ -435,4 +435,4 @@ Boas práticas aprendidas: pedir sempre verificação (testes, lint, build); pro
 
 ---
 
-Documentos relacionados: `docs/relatorios/RELATORIO_SISTEMA.md` (auditoria de 11/11), `docs/relatorios/RELATORIO_DESIGN_ACESSIBILIDADE.md`, `docs/projeto/TESTES.md`, `docs/guias/GUIA_DE_USO.md`, `docs/guias/PUBLICAR.md` e `docs/guias/DEPLOY.md`.
+Documentos relacionados: `Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md` (auditoria de 11/11), `Documentacao-Geral/docs/relatorios/RELATORIO_DESIGN_ACESSIBILIDADE.md`, `Documentacao-Geral/docs/projeto/TESTES.md`, `Documentacao-Geral/docs/guias/GUIA_DE_USO.md`, `Documentacao-Geral/docs/guias/PUBLICAR.md` e `Documentacao-Geral/docs/guias/DEPLOY.md`.

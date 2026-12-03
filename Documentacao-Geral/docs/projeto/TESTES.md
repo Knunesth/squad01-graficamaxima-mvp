@@ -99,7 +99,7 @@ Pasta `Grafica-Maxima-FrontEnd/tests/`. A API é substituída por dublês; o rot
 ## O que os testes não cobrem
 
 - Envio real pelo WhatsApp: só o modo simulado e a chamada à API com rede falsa.
-- Backup e restauração com `pg_dump` real contra produção; ver [RESTAURACAO.md](../../Grafica-Maxima-Backend/docs/RESTAURACAO.md).
+- Backup e restauração com `pg_dump` real contra produção; ver [RESTAURACAO.md](../../../Grafica-Maxima-Backend/docs/RESTAURACAO.md).
 - A migration `007_enable_rls.sql` não roda no teste ponta a ponta, porque altera o schema `public`.
 - Ambiente publicado (Railway, Vercel, Supabase): nenhum teste automatizado; a conferência é manual, pelo roteiro de [PUBLICAR.md](../guias/PUBLICAR.md).
 - Navegador de verdade: os testes do frontend usam jsdom; não há testes de ponta a ponta no navegador.

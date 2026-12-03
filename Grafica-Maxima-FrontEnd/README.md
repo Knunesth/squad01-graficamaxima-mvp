@@ -49,7 +49,7 @@ Novas telas ficam na funcionalidade correspondente em `features/`; componentes c
 | Tela | Rota |
 | --- | --- |
 | Cadastro | `/cadastro` |
-| Dashboard | `/` |
+| Dashboard | `Documentacao-Geral/docs//` |
 | Selecionar cliente | `/orcamentos/novo` |
 | Cliente cadastrado | `/orcamentos/novo/cliente` |
 | Novo cliente | `/orcamentos/novo/cadastro` |

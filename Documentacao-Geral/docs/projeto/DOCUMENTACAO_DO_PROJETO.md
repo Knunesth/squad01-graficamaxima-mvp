@@ -6,7 +6,7 @@ Residência em Software & IA · Porto Digital
 Sistema no ar: https://squad01-graficamaxima-mvp.vercel.app
 Repositório: https://github.com/Knunesth/squad01-graficamaxima-mvp
 
-Este documento reúne, em um só lugar, a documentação completa dos requisitos do sistema e as respostas aos itens do modelo "Entrega Final | Residência em Software & IA". Todos os números e comportamentos vêm do código e dos documentos do repositório (`docs/relatorios/RELATORIO_SISTEMA.md`, `Documentacao-Geral/entregas/ENTREGA_RISEUP.md`, `docs/projeto/TESTES.md`, `README.md`, `docs/guias/DEPLOY.md`). O que não foi verificado ou não existe está dito como tal.
+Este documento reúne, em um só lugar, a documentação completa dos requisitos do sistema e as respostas aos itens do modelo "Entrega Final | Residência em Software & IA". Todos os números e comportamentos vêm do código e dos documentos do repositório (`Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md`, `Documentacao-Geral/entregas/ENTREGA_RISEUP.md`, `Documentacao-Geral/docs/projeto/TESTES.md`, `Documentacao-Geral/docs/README.md`, `Documentacao-Geral/docs/guias/DEPLOY.md`). O que não foi verificado ou não existe está dito como tal.
 
 ## Mapa do modelo de entrega
 
@@ -240,10 +240,10 @@ Em desenvolvimento a API fica em `localhost:3301` e o site em `localhost:5173`.
 | Frontend | JavaScript (JSX), React 19, Vite, React Router 7, TanStack Query 5, React Hook Form + Zod, Tailwind 4 | `Grafica-Maxima-FrontEnd/` |
 | Backend | Node.js 22, Express 5, `pg`, `jsonwebtoken`, `pdfkit`, `node-cron`, `express-rate-limit` | `Grafica-Maxima-Backend/` |
 | Banco | SQL, PostgreSQL 17 | `Grafica-Maxima-Backend/database/migrations/` |
-| Publicação | Vercel, Railway, Supabase; Docker Compose em desenvolvimento | raiz, `docs/guias/DEPLOY.md` |
+| Publicação | Vercel, Railway, Supabase; Docker Compose em desenvolvimento | raiz, `Documentacao-Geral/docs/guias/DEPLOY.md` |
 | Testes | `node:test`, Vitest, Testing Library, axe, Lighthouse | `tests/` de cada pasta |
 
-Ordem de processamento no `src/app.js`: identificador de requisição e log, CORS, bloqueio de escrita vinda de origem desconhecida, leitura de JSON (100 kB), rotas públicas (`/`, `/health`, `/api/auth`), autenticação e rotas protegidas.
+Ordem de processamento no `src/app.js`: identificador de requisição e log, CORS, bloqueio de escrita vinda de origem desconhecida, leitura de JSON (100 kB), rotas públicas (`Documentacao-Geral/docs/projeto/`, `/health`, `/api/auth`), autenticação e rotas protegidas.
 
 ### 7.3 Rotas da API
 
@@ -279,13 +279,13 @@ Tabelas em uso: `usuario`, `cliente`, `orcamento`, `item`, `material`, `preco_m2
 | Rota | Tela | Quem acessa |
 |---|---|---|
 | `/login`, `/cadastro` | Acesso | Visitante |
-| `/` | Dashboard | Logado |
+| `Documentacao-Geral/docs/projeto/` | Dashboard | Logado |
 | `/orcamentos` | Lista e filtros | Logado |
 | `/orcamentos/novo` → `/cliente` → `/cadastro` → `/producao` | Escolha do cliente e montagem | Logado |
 | `/orcamentos/:id/editar` | Edição | Logado |
 | `/status-orcamento/:id` | Detalhe, status e PDF | Logado |
 | `/clientes`, `/papel`, `/configuracao` | Cadastros e preços | Logado (alterar: admin) |
-| `/relatorios`, `/usuarios` | Relatórios e contas | Somente admin |
+| `Documentacao-Geral/docs//relatorios`, `/usuarios` | Relatórios e contas | Somente admin |
 
 ### 7.6 Fluxo de criar um orçamento
 
@@ -325,7 +325,7 @@ Capturas em `Documentacao-Geral/entregas/entrega-riseup/` e `Documentacao-Geral/
 
 ## 9. Qualidade e testes
 
-Fonte: `docs/projeto/TESTES.md` (17/11/2026).
+Fonte: `Documentacao-Geral/docs/projeto/TESTES.md` (17/11/2026).
 
 | Camada | Ferramenta | Testes | Última execução |
 |---|---|---|---|
@@ -398,7 +398,7 @@ Repositório: https://github.com/Knunesth/squad01-graficamaxima-mvp
 
 #### Estrutura de um prompt de sistema/tarefa usada no projeto
 
-O prompt completo do frontend está em `skills/prompts/PROMPT_WINDSURF.md`. A estrutura se repete:
+O prompt completo do frontend está em `Documentacao-Geral/skills/prompts/PROMPT_WINDSURF.md`. A estrutura se repete:
 
 1. Papel e público do sistema ("sistema interno de orçamentos para uma gráfica de Brasília; quem usa são atendentes e a dona").
 2. Onde fica cada coisa (pastas, bibliotecas, onde escrever estilo novo).
@@ -415,7 +415,7 @@ O prompt completo do frontend está em `skills/prompts/PROMPT_WINDSURF.md`. A es
 
 ### 11.3 Documentação e guia de implantação
 
-O guia principal é o [README.md](../../README.md); a alternativa com PostgreSQL local está em [EXECUCAO_LOCAL.md](../guias/EXECUCAO_LOCAL.md), e a publicação em [DEPLOY.md](../guias/DEPLOY.md) e [docs/PUBLICAR.md](../guias/PUBLICAR.md).
+O guia principal é o [README.md](../../../README.md); a alternativa com PostgreSQL local está em [EXECUCAO_LOCAL.md](../guias/EXECUCAO_LOCAL.md), e a publicação em [DEPLOY.md](../guias/DEPLOY.md) e [docs/PUBLICAR.md](../guias/PUBLICAR.md).
 
 **Chaves de IA necessárias: nenhuma**, porque o sistema não usa IA em tempo de execução.
 
@@ -476,7 +476,7 @@ git log --date=short --format="%ad %an %s"
 git log --follow -p -- docs/PROMPT_WINDSURF.md
 ```
 
-Prompts desta fase (o texto completo do PRM-07 está em `skills/prompts/PROMPT_WINDSURF.md`):
+Prompts desta fase (o texto completo do PRM-07 está em `Documentacao-Geral/skills/prompts/PROMPT_WINDSURF.md`):
 
 | ID | Objetivo | Problemas encontrados |
 |---|---|---|
@@ -489,7 +489,7 @@ Prompts desta fase (o texto completo do PRM-07 está em `skills/prompts/PROMPT_W
 | PRM-07 | Frontend e dashboard em outra ferramenta (Windsurf) | Resultado da execução a registrar pela equipe |
 | PRM-08 | Documentação de testes e apresentação | Números mudaram a cada alteração; recontagem antes de publicar |
 
-**Lacuna:** os prompts das fases anteriores (junho a outubro) não estão no repositório. A equipe precisa anexá-los ao mesmo repositório (por exemplo, em `skills/prompts/`) para que a rastreabilidade cubra o projeto todo.
+**Lacuna:** os prompts das fases anteriores (junho a outubro) não estão no repositório. A equipe precisa anexá-los ao mesmo repositório (por exemplo, em `Documentacao-Geral/skills/prompts/`) para que a rastreabilidade cubra o projeto todo.
 
 ### 11.5 Exemplos de prompts que falharam (máx. 1 página)
 
@@ -583,4 +583,4 @@ Os autores que aparecem no histórico do Git (Knunesth, Luis Felipe, Ilannkkj e 
 
 ## 13. Documentos relacionados
 
-`README.md` · `docs/guias/EXECUCAO_LOCAL.md` · `docs/guias/DEPLOY.md` · `docs/relatorios/BLOCKERS.md` · `docs/relatorios/RELATORIO_SISTEMA.md` · `docs/relatorios/RELATORIO_DESIGN_ACESSIBILIDADE.md` · `Documentacao-Geral/entregas/ENTREGA_RISEUP.md` · `docs/guias/GUIA_DE_USO.md` · `docs/projeto/TESTES.md` · `docs/guias/WHATSAPP.md` · `skills/prompts/PROMPT_WINDSURF.md`
+`Documentacao-Geral/docs/README.md` · `Documentacao-Geral/docs/guias/EXECUCAO_LOCAL.md` · `Documentacao-Geral/docs/guias/DEPLOY.md` · `Documentacao-Geral/docs/relatorios/BLOCKERS.md` · `Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md` · `Documentacao-Geral/docs/relatorios/RELATORIO_DESIGN_ACESSIBILIDADE.md` · `Documentacao-Geral/entregas/ENTREGA_RISEUP.md` · `Documentacao-Geral/docs/guias/GUIA_DE_USO.md` · `Documentacao-Geral/docs/projeto/TESTES.md` · `Documentacao-Geral/docs/guias/WHATSAPP.md` · `Documentacao-Geral/skills/prompts/PROMPT_WINDSURF.md`

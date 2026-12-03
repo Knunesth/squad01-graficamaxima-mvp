@@ -75,7 +75,7 @@ describe('calcularMetroQuadrado', () => {
 
   // Comportamento atual, registrado de propósito: o preço por m² e a margem
   // podem vir do corpo da requisição e substituem a tabela do banco.
-  // Ver docs/relatorios/RELATORIO_SISTEMA.md (achado sobre preço controlado pelo cliente HTTP).
+  // Ver Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md (achado sobre preço controlado pelo cliente HTTP).
   it('usa preco_por_m2 do corpo quando informado (comportamento atual)', () => {
     const { resultado } = calcularMetroQuadrado({ ...base, preco_por_m2: 10 }, precos);
     assert.equal(resultado.preco_por_m2, 10);

@@ -183,7 +183,7 @@ describe('API — relatórios e envio por WhatsApp (mock)', { skip: motivoParaPu
 
   // Comportamento atual, registrado de propósito: destinatários desativados
   // continuam ocupando o número e a cota total, e a API não tem rota para
-  // reativar nem para apagar de vez. Ver docs/relatorios/RELATORIO_SISTEMA.md.
+  // reativar nem para apagar de vez. Ver Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md.
   it('número desativado não pode ser recadastrado e ainda conta no limite total (comportamento atual)', async () => {
     const recadastro = await cadastrar({ nome: 'Dona da gráfica', telefone: fone(1) });
     assert.equal(recadastro.status, 409);

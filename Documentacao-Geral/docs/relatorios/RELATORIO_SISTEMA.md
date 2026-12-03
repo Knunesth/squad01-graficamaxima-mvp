@@ -53,7 +53,7 @@ Arquivos novos ou alterados (nada foi commitado):
 
 - `Grafica-Maxima-Backend/tests/**` (16 arquivos) e quatro scripts novos em `Grafica-Maxima-Backend/package.json`.
 - `Grafica-Maxima-FrontEnd/src/**/*.test.{js,jsx}` (5 arquivos), `tests/setup.js`, `tests/render.jsx`, `vitest.config.js`, dois scripts e seis dependências de desenvolvimento em `package.json` / `package-lock.json`.
-- `README.md` (três linhas sobre os testes) e este relatório.
+- `Documentacao-Geral/docs/README.md` (três linhas sobre os testes) e este relatório.
 
 Nenhum arquivo de código da aplicação foi alterado.
 
@@ -64,9 +64,9 @@ Nenhum arquivo de código da aplicação foi alterado.
 | Frontend | React 19, Vite 8, React Router 7, TanStack Query 5, React Hook Form + Zod, Tailwind 4 | `Grafica-Maxima-FrontEnd/` | ~4.000 linhas JS/JSX, ~4.600 de CSS |
 | Backend | Node.js (CommonJS), Express 5, `pg`, `jsonwebtoken`, `pdfkit`, `node-cron`, `express-rate-limit` | `Grafica-Maxima-Backend/` | ~3.700 linhas |
 | Banco | PostgreSQL 17, 8 migrations SQL versionadas | `Grafica-Maxima-Backend/database/migrations/` | 20 tabelas |
-| Infra | Docker Compose (Postgres local), Railway (API), Netlify (site), Supabase (banco) — preparados, não publicados | raiz, `docs/guias/DEPLOY.md` | — |
+| Infra | Docker Compose (Postgres local), Railway (API), Netlify (site), Supabase (banco) — preparados, não publicados | raiz, `Documentacao-Geral/docs/guias/DEPLOY.md` | — |
 
-**Fluxo.** O site chama a API com axios e cookie de sessão. Em produção o site e a API ficam na mesma origem (`/api` por proxy); em desenvolvimento a API fica em `localhost:3301`. O `src/app.js` aplica, nesta ordem: identificador de requisição e log, CORS, bloqueio de escrita vinda de origem desconhecida, leitura de JSON (limite de 100 kB), rotas públicas (`/`, `/health`, `/api/auth`), autenticação e as rotas protegidas.
+**Fluxo.** O site chama a API com axios e cookie de sessão. Em produção o site e a API ficam na mesma origem (`/api` por proxy); em desenvolvimento a API fica em `localhost:3301`. O `src/app.js` aplica, nesta ordem: identificador de requisição e log, CORS, bloqueio de escrita vinda de origem desconhecida, leitura de JSON (limite de 100 kB), rotas públicas (`Documentacao-Geral/docs/relatorios/`, `/health`, `/api/auth`), autenticação e as rotas protegidas.
 
 **Autenticação.** Login gera um JWT HS256 de 8 horas em cookie `grafica_session` (httpOnly; `SameSite=Strict` e `Secure` em produção). Cada requisição confere no banco se a conta está ativa e se a versão do token ainda vale; trocar ou redefinir a senha invalida as sessões antigas. Há dois perfis: `admin` e `atendente`. O cadastro é público, mas cria a conta inativa até um administrador liberar.
 
@@ -195,7 +195,7 @@ Severidade: alta, média ou baixa. "Teste" indica onde o comportamento está reg
 |---|---|---|---|
 | A1 | **Orçamento com prazo de entrega não pode ser editado.** A API devolve `prazo_entrega` como data-hora (`2026-12-15T03:00:00.000Z`), a tela reenvia esse valor sem tratar e a API só aceita `AAAA-MM-DD`: responde 422 "Data inválida.". Todos os 36 orçamentos do seed têm prazo, então a demonstração inteira é afetada. | `FrontEnd/src/features/budgets/pages/NewBudgetPage.jsx:397`; `Backend/src/utils/validation.js` (`data`) | Verificado. Teste `todo` em `integration/orcamentos.test.js`. |
 | A2 | **A calculadora de m² nunca grava o item no orçamento.** Ela é renderizada fora das rotas, então não enxerga o número do orçamento aberto e sempre cai na simulação. O endpoint de vínculo funciona, mas é inalcançável pela tela. | `FrontEnd/src/app/App.jsx:46`; `features/calculator/CalculatorM2.jsx:7` | Verificado. Teste `.fails` em `features.test.jsx`; o endpoint é coberto em `integration/operacao.test.js`. |
-| A3 | **Não existe ação de "Finalizar" orçamento.** A tela só alterna entre "Aprovado" e "Não aprovado". Os relatórios contam venda e receita apenas em "Finalizado", então sairão sempre zerados. | `FrontEnd/src/features/budgets/pages/BudgetStatusPage.jsx:27-33` | Verificado. Teste `.fails`. Já constava no `docs/relatorios/BLOCKERS.md`. |
+| A3 | **Não existe ação de "Finalizar" orçamento.** A tela só alterna entre "Aprovado" e "Não aprovado". Os relatórios contam venda e receita apenas em "Finalizado", então sairão sempre zerados. | `FrontEnd/src/features/budgets/pages/BudgetStatusPage.jsx:27-33` | Verificado. Teste `.fails`. Já constava no `Documentacao-Geral/docs/relatorios/BLOCKERS.md`. |
 | A4 | **Requisição de escrita sem corpo responde 500.** No Express 5 o `req.body` fica indefinido quando não há JSON, e os controllers leem `req.body.campo` direto. Afeta login, cadastro e as demais rotas de escrita. A correção é uma linha no `app.js`. | `Backend/src/app.js:35`; `controllers/AuthController.js:14` | Verificado. Teste `todo` em `unit/app.test.js`. |
 | A5 | **Segredos no histórico do git.** O `.env` do backend aparece em quatro commits (`10d4699`, `ca50dde`, `c10dd31`, `d5ca0e5`). O `JWT_SECRET` do `.env` local ainda é igual a um deles. Quem tem acesso ao repositório pode forjar sessões de qualquer ambiente que use esse segredo. | histórico git | Verificado por comparação de hash, sem expor o valor. Não sei qual segredo um ambiente publicado usaria. |
 

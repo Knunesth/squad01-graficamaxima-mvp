@@ -4,7 +4,7 @@
 - **Situação:** Concluído com ressalva
 - **Commits:** [`c45f28e`](https://github.com/Knunesth/squad01-graficamaxima-mvp/commit/c45f28e), [`f182cf5`](https://github.com/Knunesth/squad01-graficamaxima-mvp/commit/f182cf5)
 
-> Texto **resumido**, a partir do registro da seção 5.1 de [ENTREGA_RISEUP.md](../../Documentacao-Geral/entregas/ENTREGA_RISEUP.md). O texto original do prompt não foi guardado.
+> Texto **resumido**, a partir do registro da seção 5.1 de [ENTREGA_RISEUP.md](../../entregas/ENTREGA_RISEUP.md). O texto original do prompt não foi guardado.
 
 ## Contexto informado
 

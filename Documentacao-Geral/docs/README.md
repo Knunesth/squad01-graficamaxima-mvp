@@ -35,6 +35,6 @@ São registros datados: descrevem o sistema como ele estava no dia em que foram 
 
 ## Outras documentações
 
-- READMEs técnicos: [backend](../Grafica-Maxima-Backend/README.md) e [frontend](../Grafica-Maxima-FrontEnd/README.md)
+- READMEs técnicos: [backend](../../Grafica-Maxima-Backend/README.md) e [frontend](../../Grafica-Maxima-FrontEnd/README.md)
 - Prompts e treinamento: [skills](../skills/README.md)
-- Entregas, apresentações e histórico: [Documentacao-Geral](../Documentacao-Geral/README.md)
+- Entregas, apresentações e histórico: [Documentacao-Geral](../README.md)

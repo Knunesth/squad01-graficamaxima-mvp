@@ -13,7 +13,7 @@ Você vai trabalhar no frontend do sistema Gráfica Máxima, um sistema interno 
 - Estilos: CSS puro em `src/shared/styles/`. Os tokens de cor, espaço e raio estão em `tokens.css` (`--brand-primary`, `--brand-ink`, `--brand-cyan`, `--brand-magenta`, `--brand-yellow`, `--space-*`, `--radius*`). Os arquivos são importados em ordem em `global.css`; `experience.css` é o último e é onde ficam os estilos mais recentes. Escreva estilo novo ali, usando os tokens. Não crie cores soltas nem adicione biblioteca de componentes ou de gráficos.
 - Testes do frontend: `Grafica-Maxima-FrontEnd/tests/` (Vitest + Testing Library). `tests/helpers/render.jsx` monta os provedores.
 
-Antes de alterar qualquer tela, leia `docs/relatorios/RELATORIO_SISTEMA.md` na raiz (visão geral e pendências) e os componentes que já existem em `src/shared/components/ui` (Button, InputField, NumericInput, Modal, Table, Toast, Feedback) e `domain` (StatusBadge, StatusSelect). Reaproveite-os em vez de criar parecidos.
+Antes de alterar qualquer tela, leia `Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md` na raiz (visão geral e pendências) e os componentes que já existem em `src/shared/components/ui` (Button, InputField, NumericInput, Modal, Table, Toast, Feedback) e `domain` (StatusBadge, StatusSelect). Reaproveite-os em vez de criar parecidos.
 
 ## Padrões que já existem e devem ser mantidos
 

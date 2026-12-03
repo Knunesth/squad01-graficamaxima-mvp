@@ -25,7 +25,7 @@ Outros arquivos: [FALHAS.md](FALHAS.md) (prompts que falharam) · [MODELO.md](MO
 Cada alteração nesta pasta fica no histórico do Git, com autor e data:
 
 ```powershell
-git log --date=short --format="%h %ad %an %s" -- skills/prompts
+git log --date=short --format="%h %ad %an %s" -- Documentacao-Geral/skills/prompts
 ```
 
 ## Limites deste registro

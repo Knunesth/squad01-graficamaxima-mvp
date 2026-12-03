@@ -55,7 +55,7 @@ O repositório se chama `squad01-graficamaxima-mvp` por razões históricas.
 
 - **Calculadora de m²:** retirada da tela em 17/11. A rota na API continua.
 - **Motor de aproveitamento de folha e cache em memória:** prometidos na primeira apresentação e não implementados.
-- Materiais em [Documentacao-Geral](../Documentacao-Geral/README.md) podem citar a calculadora ou números antigos.
+- Materiais em [Documentacao-Geral](../README.md) podem citar a calculadora ou números antigos.
 
 ## Como manter esta página honesta
 

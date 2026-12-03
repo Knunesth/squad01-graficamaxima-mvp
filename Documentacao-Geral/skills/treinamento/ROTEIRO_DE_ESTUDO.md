@@ -2,7 +2,7 @@
 
 Para estudar fora do horário de apresentação. Cada bloco diz o que precisa ser entendido, onde ler no repositório, o que pesquisar por fora e quais perguntas a banca pode fazer. As respostas sugeridas são curtas e só afirmam o que o repositório comprova.
 
-Material base: a apresentação (20 slides, com notas), `docs/projeto/DOCUMENTACAO_DO_PROJETO.md`, `Documentacao-Geral/entregas/ENTREGA_RISEUP.md`, `docs/projeto/TESTES.md`, `docs/relatorios/RELATORIO_SISTEMA.md` e o sistema no ar.
+Material base: a apresentação (20 slides, com notas), `Documentacao-Geral/docs/projeto/DOCUMENTACAO_DO_PROJETO.md`, `Documentacao-Geral/entregas/ENTREGA_RISEUP.md`, `Documentacao-Geral/docs/projeto/TESTES.md`, `Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md` e o sistema no ar.
 
 ## Como usar (cerca de 8 horas, em 4 sessões)
 
@@ -39,7 +39,7 @@ Regra: depois de ler cada bloco, feche o material e explique em voz alta, em 1 m
 - Preço congelado, total recalculado no servidor, controle de versão (409), troca de cliente sem perder itens.
 - Só Finalizado conta como venda; conversão = (Aprovado + Finalizado) ÷ criados.
 
-**Ler:** `docs/guias/GUIA_DE_USO.md`; `README.md` seção Relatórios.
+**Ler:** `Documentacao-Geral/docs/guias/GUIA_DE_USO.md`; `Documentacao-Geral/docs/README.md` seção Relatórios.
 
 **Treino:** abra o site e percorra o fluxo no cronômetro, sem olhar os slides. Tenha uma conta de demonstração pronta antes de apresentar.
 
@@ -54,7 +54,7 @@ Regra: depois de ler cada bloco, feche o material e explique em voz alta, em 1 m
 - Diferença entre requisito funcional, não funcional e regra de negócio, com um exemplo de cada do projeto.
 - Os seis grupos de RNF: segurança, integridade, acessibilidade, resiliência, qualidade, privacidade.
 
-**Ler:** `docs/projeto/DOCUMENTACAO_DO_PROJETO.md` seções 3 a 5.
+**Ler:** `Documentacao-Geral/docs/projeto/DOCUMENTACAO_DO_PROJETO.md` seções 3 a 5.
 
 **Pesquisar:** requisitos funcionais × não funcionais; critérios de aceite (Dado/Quando/Então); WCAG.
 
@@ -71,7 +71,7 @@ Navegador (React) → Vercel (site + proxy `/api`) → Railway (Express) → Sup
 - TanStack Query (cache de dados do servidor) e React Hook Form + Zod (validação).
 - Migrations versionadas e por que reexecutar é seguro.
 
-**Ler:** `docs/relatorios/RELATORIO_SISTEMA.md` seção 3; `Grafica-Maxima-Backend/src/app.js`.
+**Ler:** `Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md` seção 3; `Grafica-Maxima-Backend/src/app.js`.
 
 **Perguntas prováveis**
 - *Por que JavaScript nas duas pontas?* Uma linguagem só reduz o custo de contexto da equipe.
@@ -88,7 +88,7 @@ Navegador (React) → Vercel (site + proxy `/api`) → Railway (Express) → Sup
 
 **Pesquisar:** scrypt × bcrypt; JWT e cookie httpOnly × localStorage; SQL injection; optimistic locking; RLS no PostgreSQL.
 
-**Pergunta provável e honesta:** *O sistema tem falhas de segurança conhecidas?* Sim: segredos antigos continuam no histórico do git (precisam ser trocados), o limite de login fica em memória e sair não invalida o token no servidor até ele expirar. Estão no `docs/relatorios/RELATORIO_SISTEMA.md`.
+**Pergunta provável e honesta:** *O sistema tem falhas de segurança conhecidas?* Sim: segredos antigos continuam no histórico do git (precisam ser trocados), o limite de login fica em memória e sair não invalida o token no servidor até ele expirar. Estão no `Documentacao-Geral/docs/relatorios/RELATORIO_SISTEMA.md`.
 
 ## Bloco 6 — Testes e qualidade (slides 11 e 16)
 
@@ -97,7 +97,7 @@ Navegador (React) → Vercel (site + proxy `/api`) → Railway (Express) → Sup
 - Por que os testes de integração usam PostgreSQL real em schema temporário.
 - A prática "teste primeiro para o defeito".
 
-**Ler:** `docs/projeto/TESTES.md`.
+**Ler:** `Documentacao-Geral/docs/projeto/TESTES.md`.
 
 **Pesquisar:** teste unitário × integração × ponta a ponta; cobertura de código; `node:test`; Vitest.
 
@@ -112,7 +112,7 @@ Navegador (React) → Vercel (site + proxy `/api`) → Railway (Express) → Sup
 - Os sete padrões: contexto antes do pedido, auditar antes de alterar, teste primeiro, verificação obrigatória, humano decide o que sai da máquina, segredos fora do prompt, uma tarefa por vez.
 - Três exemplos de prompt que falhou e como foi validado.
 
-**Ler:** `skills/prompts/PROMPT_WINDSURF.md` inteiro; `docs/projeto/DOCUMENTACAO_DO_PROJETO.md` seção 11.
+**Ler:** `Documentacao-Geral/skills/prompts/PROMPT_WINDSURF.md` inteiro; `Documentacao-Geral/docs/projeto/DOCUMENTACAO_DO_PROJETO.md` seção 11.
 
 **Pesquisar:** engenharia de prompt (papel, contexto, restrições, formato de saída); alucinação; revisão de código gerado por IA.
 
