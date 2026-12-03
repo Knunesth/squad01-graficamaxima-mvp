@@ -12,6 +12,6 @@ Tudo o que explica o projeto. **Nada desta pasta é necessário para o sistema f
 | [apresentacoes/](apresentacoes) | Apresentação original e pitch em PowerPoint |
 | [pdfs/](pdfs/README.md) | Documentação em PDF, para apresentar e compartilhar |
 | [evidencias/](evidencias) | Capturas de tela e relatórios de acessibilidade |
-| [historico/](historico) | Análise inicial, documentos antigos, dumps do MySQL e arquivos temporários |
+| [historico/](historico) | Análise inicial e documentos antigos |
 
 O script `Grafica-Maxima-FrontEnd/scripts/qa-a11y.js` grava novas evidências em `evidencias/qa-evidence/`.

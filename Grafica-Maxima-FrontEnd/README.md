@@ -1,4 +1,4 @@
-﻿# Gráfica Máxima — Frontend
+# Gráfica Máxima — Frontend
 
 Aplicação React + Vite baseada nas oito telas do [wireframe no Figma](https://www.figma.com/design/far5kRy6xeGPgIbhIMmnTB/?node-id=9-15). Usa React Router, TanStack Query e React Hook Form com Zod.
 

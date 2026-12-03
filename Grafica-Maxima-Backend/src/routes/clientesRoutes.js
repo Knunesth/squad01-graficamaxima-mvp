@@ -1,9 +1,7 @@
 const router = require("express").Router();
 const db = require("../config/db");
-const { autenticar } = require("../middlewares/AuthRole");
 const { texto, id, HttpError } = require("../utils/validation");
 
-router.use(autenticar);
 function validarCliente(body) {
   const nome = texto(body.nome, "Nome", 100, true);
   const telefone = texto(body.telefone, "Telefone", 20, true);

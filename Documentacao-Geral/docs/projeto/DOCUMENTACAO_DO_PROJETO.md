@@ -325,16 +325,16 @@ Capturas em `Documentacao-Geral/entregas/entrega-riseup/` e `Documentacao-Geral/
 
 ## 9. Qualidade e testes
 
-Fonte: `Documentacao-Geral/docs/projeto/TESTES.md` (17/11/2026).
+Fonte: `Documentacao-Geral/docs/projeto/TESTES.md` (02/12/2026).
 
 | Camada | Ferramenta | Testes | Última execução |
 |---|---|---|---|
-| Backend, unitários | `node:test` | 116 | 116 passaram (01/12) |
-| Backend, integração (PostgreSQL real, schema temporário) | `node:test` | inclui os novos de categorias | **Não executados** em 01/12 (sem banco local) |
-| Backend, ponta a ponta | `scripts/e2e-phase7.js` | 1 roteiro | Aprovado em 11/11/2026 |
-| Frontend | Vitest + Testing Library | 90 | 90 passaram (01/12) |
+| Backend, unitários | `node:test` | 116 | 116 passaram (02/12) |
+| Backend, integração (PostgreSQL real, schema temporário) | `node:test` | 84 | 84 passaram (02/12) |
+| Backend, ponta a ponta | `scripts/e2e-phase7.js` | 1 roteiro | Aprovado em 02/12/2026 |
+| Frontend | Vitest + Testing Library | 89 | 89 passaram (02/12) |
 
-Execução de 01/12/2026: 116 testes unitários do backend e 90 do frontend passaram. Os testes de integração não foram executados nessa data. Cobertura do backend medida em 11/11: 92,9% das linhas. Lint e build do frontend passam; `npm audit` do backend em produção: 0 vulnerabilidades.
+Execução de 02/12/2026: 116 testes unitários e 84 de integração do backend e 89 do frontend passaram. Cobertura do backend medida em 11/11: 92,9% das linhas. Lint e build do frontend passam; `npm audit` do backend em produção: 0 vulnerabilidades.
 
 Casos de borda com teste: edição simultânea (409), cadastros simultâneos do mesmo CPF, sessão expirada, requisição sem corpo (422/400, nunca 500), banco fora do ar, valores negativos, mais de 17 itens, preço alterado após salvar, material desativado, permissões de atendente, proteção da conta principal, limite de login, falhas do WhatsApp.
 
@@ -463,7 +463,7 @@ Frontend: `VITE_API_URL`. Nunca versionar `.env`; segredos ficam no cofre de cad
 
 - `GET /health` responde `ok`.
 - `npm test` (backend e frontend), `npm run lint` e `npm run build` (frontend).
-- `node scripts/e2e-connection.js` (com banco, backend e frontend ativos) exercita login, clientes, orçamento, status, PDF, m², dashboard, relatórios, bloqueio de atendente e envio simulado.
+- `npm run e2e:phase7` (com um PostgreSQL local de teste em `PHASE7_TEST_DATABASE_URL`) exercita importação do catálogo, senhas e sessões, relatórios atrasados com envio simulado, `/health` e logs.
 
 ### 11.4 Repositório de prompts com rastreabilidade
 

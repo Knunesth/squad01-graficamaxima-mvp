@@ -1,6 +1,5 @@
 @layer theme, base, screens, components, utilities;
 @import "./tokens.css";
-@import "./reset.css";
 @import "./document.css";
 @import "./screens.css" layer(screens);
 @import "./base.css";

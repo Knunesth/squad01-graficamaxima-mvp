@@ -2,7 +2,7 @@
 // A API exige no mínimo 12 caracteres; a tela exige também maiúscula,
 // minúscula e número, e orienta o uso de símbolo e de senhas mais longas.
 
-export const TAMANHO_MINIMO = 12;
+const TAMANHO_MINIMO = 12;
 
 export function avaliarSenha(senha = "", login = "") {
   const loginLimpo = login.trim().toLowerCase();

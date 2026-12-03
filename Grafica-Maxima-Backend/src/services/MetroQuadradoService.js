@@ -1,4 +1,4 @@
-﻿const { numero, texto, dinheiro } = require("../utils/validation");
+const { numero, texto, dinheiro } = require("../utils/validation");
 function calcularMetroQuadrado(dados, precos) {
   try {
     const tipo = texto(

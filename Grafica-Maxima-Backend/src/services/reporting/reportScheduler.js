@@ -153,4 +153,4 @@ function getSchedulerStatus() {
   return { active: schedulerActive, timezone: activeTimezone };
 }
 
-module.exports = { startReportScheduler, getSchedulerStatus, scheduledDate, getCatchupTargets, runReportCatchup, runScheduledPeriod };
+module.exports = { startReportScheduler, getSchedulerStatus, scheduledDate, getCatchupTargets, runReportCatchup };

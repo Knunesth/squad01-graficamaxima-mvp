@@ -250,8 +250,6 @@ a.button-primary:visited {
 
 .panel,
 .table-container,
-.material-dialog,
-.remove-material-dialog,
 .period-popover {
   border: 1px solid var(--line);
   border-radius: 13px;
@@ -313,11 +311,7 @@ a.button-primary:visited {
 .recent-quotes,
 .quotes-table,
 .category-card,
-.quote-total,
-.price-settings,
 .quote-detail,
-.client-form,
-.choice-grid .panel,
 .materials,
 .quote-summary {
   border: 1px solid var(--line);
@@ -446,15 +440,6 @@ input::placeholder {
 .quote-summary {
   background:
     linear-gradient(145deg, rgb(69 65 162 / 5%), transparent 58%), #fff;
-}
-
-.quote-total {
-  border-color: #e5e3f6;
-  background: #f8f7ff;
-}
-
-.quote-total > strong {
-  color: var(--brand-primary);
 }
 
 .material-head {
@@ -699,18 +684,6 @@ input::placeholder {
   color: #898da0;
   font-size: 11px;
   text-align: center;
-}
-
-.brand-logo {
-  display: inline-flex;
-  align-items: center;
-}
-
-.brand-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
 }
 
 @media (max-width: 1000px) {

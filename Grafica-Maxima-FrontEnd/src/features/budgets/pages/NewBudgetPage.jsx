@@ -60,9 +60,8 @@ export default function NovoOrcamentos() {
     );
   return (
     <Producao
-      // A versão entra na chave: se o orçamento mudar no servidor (por exemplo,
-      // um item vindo da calculadora), o formulário é remontado com os dados
-      // novos em vez de salvar por cima de uma versão antiga.
+      // A versão entra na chave: se o orçamento mudar no servidor, o formulário é
+      // remontado com os dados novos em vez de salvar por cima de uma versão antiga.
       key={id ? `${id}-v${orcamento.data?.versao}` : "novo"}
       catalogo={catalogo.data?.itens || []}
       quote={orcamento.data}

@@ -85,4 +85,4 @@ function logout(req, res) {
   res.clearCookie("grafica_session", { ...cookieOptions(), maxAge: undefined });
   res.json({ message: "Sessão encerrada." });
 }
-module.exports = { login, registrar, logout, changePassword, hashPassword };
+module.exports = { login, registrar, logout, changePassword };

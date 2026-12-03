@@ -26,13 +26,13 @@ O repositório se chama `squad01-graficamaxima-mvp` por razões históricas.
 
 | Verificação | Resultado | Data |
 |---|---|---|
-| Testes do frontend | 90 passaram | 01/12 |
-| Testes unitários do backend | 116 passaram | 01/12 |
-| Lint e build do frontend | Passaram | 01/12 |
+| Testes do frontend | 89 passaram | 02/12 |
+| Testes unitários do backend | 116 passaram | 02/12 |
+| Testes de integração do backend (PostgreSQL local) | 84 passaram | 02/12 |
+| Lint e build do frontend | Passaram | 02/12 |
 
 ## O que não foi verificado
 
-- Testes de integração do backend depois das mudanças de categorias (falta banco local).
 - Se a migration `009_categoria_material.sql` já foi aplicada no banco publicado. Sem ela, a tela Papel não carrega as categorias.
 - As telas novas (categorias e troca de senha) no site publicado.
 - Envio real pelo WhatsApp: só o modo de demonstração foi exercitado.

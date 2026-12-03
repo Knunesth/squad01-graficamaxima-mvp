@@ -23,11 +23,7 @@ function Application() {
       previousPath.current = location.pathname;
     }
   }, [location.pathname]);
-  return (
-    <>
-      <AppRoutes usuario={usuario} />
-    </>
-  );
+  return <AppRoutes usuario={usuario} />;
 }
 
 export default function App() {

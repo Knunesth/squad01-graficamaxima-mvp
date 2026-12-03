@@ -124,21 +124,6 @@ input:disabled {
   background: var(--surface);
   overflow: auto;
 }
-.logo-placeholder {
-  border: 1px dashed #8c8c8c;
-  width: 172px;
-  height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-weight: 600;
-  font-size: 16px;
-}
-.brand-name {
-  font-size: 18px;
-  line-height: 26px;
-}
 .sidebar nav {
   display: flex;
   flex-direction: column;
@@ -218,10 +203,6 @@ input:disabled {
   gap: 32px;
   min-height: 900px;
 }
-.access-brand .logo-placeholder {
-  width: 280px;
-  height: 140px;
-}
 .access-brand h1 {
   font-size: 40px;
   line-height: 48px;
@@ -273,63 +254,6 @@ input:disabled {
 .loading-session {
   padding: 40px;
 }
-.client-choice {
-  padding: 90px 60px 0;
-  text-align: center;
-}
-.client-choice > h2 {
-  font-size: 28px;
-  line-height: 41px;
-}
-.client-choice > p {
-  margin-top: 24px;
-  font-size: 16px;
-  line-height: 23px;
-}
-.choice-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  max-width: 940px;
-  margin: 24px auto;
-  text-align: left;
-}
-.choice-grid .panel {
-  padding: 32px;
-  min-height: 260px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-.choice-grid .panel p {
-  font-size: 16px;
-  line-height: 23px;
-}
-.choice-grid .button {
-  min-width: 250px;
-}
-.client-form {
-  width: 650px;
-  max-width: 100%;
-  padding: 40px;
-  margin: 28px auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.client-form h2 {
-  font-size: 24px;
-  line-height: 35px;
-}
-.client-form > p {
-  line-height: 23px;
-}
-.client-form > small {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 17px;
-}
 .client-strip {
   background: var(--surface);
   display: flex;
@@ -343,12 +267,6 @@ input:disabled {
 .client-strip > strong {
   font-size: 14px;
 }
-.production-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 352px;
-  gap: 24px;
-  align-items: start;
-}
 .materials {
   padding: 16px;
   min-height: 1016px;
@@ -360,9 +278,6 @@ input:disabled {
   color: var(--muted);
   font-size: 12px;
   line-height: 19px;
-}
-.materials-scroll {
-  overflow-x: auto;
 }
 .material-row {
   display: grid;
@@ -423,32 +338,6 @@ input:disabled {
   font-size: 12px;
   color: var(--muted);
   line-height: 17px;
-}
-.discount-toggle {
-  display: flex;
-  gap: 12px;
-}
-.discount-toggle .button {
-  flex: 1;
-  padding: 10px 12px;
-}
-.quote-total {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 106px;
-}
-.quote-total > small {
-  font-size: 12px;
-  line-height: 17px;
-}
-.quote-total > strong {
-  font-size: 32px;
-  line-height: 46px;
 }
 .dashboard-period {
   display: flex;
@@ -546,21 +435,6 @@ td a {
 td a:hover {
   text-decoration: underline;
 }
-.quote-filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px 190px;
-  align-items: start;
-  gap: 24px;
-}
-.quote-filters > .button {
-  align-self: start;
-}
-.list-help {
-  font-size: 13px;
-  line-height: 19px;
-  color: var(--muted);
-  margin: 24px 0;
-}
 .quotes-table {
   overflow: hidden;
   min-height: 430px;
@@ -649,27 +523,6 @@ td a:hover {
 .text-button:hover {
   text-decoration: underline;
 }
-.material-dialog {
-  width: 540px;
-  max-width: calc(100vw - 32px);
-  max-height: 90vh;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-.material-dialog::backdrop {
-  background: #0006;
-}
-.material-dialog form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.material-dialog header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 .quote-detail {
   padding: 24px;
   display: flex;
@@ -686,22 +539,9 @@ td a:hover {
   flex-wrap: wrap;
   gap: 12px;
 }
-.price-settings {
-  padding: 24px;
-}
-.price-settings form {
-  display: grid;
-  grid-template-columns: 1fr 200px 110px;
-  gap: 24px;
-  margin-bottom: 16px;
-  align-items: center;
-}
 @media (max-width: 1200px) {
   .workspace {
     padding: 28px;
-  }
-  .production-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
   .quote-summary {
     min-height: auto;
@@ -718,12 +558,6 @@ td a:hover {
   .catalog-grid {
     gap: 20px;
   }
-  .client-choice {
-    padding: 60px 0 0;
-  }
-  .choice-grid .button {
-    min-width: 0;
-  }
 }
 @media (max-width: 800px) {
   .sidebar {
@@ -731,9 +565,6 @@ td a:hover {
     width: 100%;
     padding: 16px;
     gap: 12px;
-  }
-  .sidebar .logo-placeholder {
-    display: none;
   }
   .sidebar nav {
     flex-direction: row;
@@ -764,21 +595,8 @@ td a:hover {
     font-size: 26px;
   }
   .metric-grid,
-  .catalog-grid,
-  .choice-grid {
+  .catalog-grid {
     grid-template-columns: 1fr;
-  }
-  .quote-filters {
-    grid-template-columns: 1fr;
-  }
-  .client-form {
-    padding: 24px;
-  }
-  .client-choice {
-    padding-top: 24px;
-  }
-  .production-grid {
-    display: block;
   }
   .quote-summary {
     margin-top: 24px;
@@ -800,10 +618,6 @@ td a:hover {
     padding: 32px;
     gap: 20px;
   }
-  .access-brand .logo-placeholder {
-    width: 172px;
-    height: 90px;
-  }
   .access-brand h1 {
     font-size: 30px;
   }
@@ -813,9 +627,6 @@ td a:hover {
   .access-brand p,
   .access-brand > strong {
     display: none;
-  }
-  .price-settings form {
-    grid-template-columns: 1fr;
   }
   .materials {
     min-height: auto;

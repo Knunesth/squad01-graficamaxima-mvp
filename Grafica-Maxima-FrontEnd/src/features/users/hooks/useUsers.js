@@ -8,7 +8,7 @@ export function useUsuarios() {
       const { data } = await api.get("/api/auth/usuarios");
       return data;
     },
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 1000 * 60 * 5,
   });
 }
 

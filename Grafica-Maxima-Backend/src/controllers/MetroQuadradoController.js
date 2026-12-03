@@ -1,4 +1,4 @@
-﻿const service = require("../services/MetroQuadradoService");
+const service = require("../services/MetroQuadradoService");
 const db = require("../config/db");
 const { HttpError, numero, texto, id } = require("../utils/validation");
 async function listarTipos(req, res) {

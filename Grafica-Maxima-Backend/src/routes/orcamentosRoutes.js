@@ -1,8 +1,7 @@
 const router = require("express").Router();
 const controller = require("../controllers/orcamentoController");
-const { autenticar, apenasAdmin } = require("../middlewares/AuthRole");
+const { apenasAdmin } = require("../middlewares/AuthRole");
 
-router.use(autenticar);
 router.post("/", controller.criarOrcamento);
 router.get("/", controller.listarOrcamentos);
 router.get("/status-orcamento/:id", controller.obterStatusOrcamento);

@@ -113,9 +113,9 @@ async function run() {
            (SELECT count(*) FROM preco_m2) AS square_meter_prices`);
   assert.deepEqual(Object.values(finalCounts.rows[0]).map(Number), [2, 2, 2, 2, 2, 2]);
 
-  const { hashPassword } = require('../src/controllers/AuthController');
-  const admin = await db.query(
-    "INSERT INTO usuario (nome, login, senha_hash, tipo, ativo) VALUES ('QA admin', 'qa_admin', $1, 'admin', true) RETURNING id_usuario",
+  const { hashPassword } = require('../src/services/password');
+  await db.query(
+    "INSERT INTO usuario (nome, login, senha_hash, tipo, ativo) VALUES ('QA admin', 'qa_admin', $1, 'admin', true)",
     [await hashPassword('qa-admin-password-1')],
   );
   const attendant = await db.query(

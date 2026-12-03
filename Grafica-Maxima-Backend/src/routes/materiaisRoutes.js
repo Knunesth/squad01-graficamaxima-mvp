@@ -1,6 +1,6 @@
 const router = require("express").Router();
 const db = require("../config/db");
-const { autenticar, apenasAdmin } = require("../middlewares/AuthRole");
+const { apenasAdmin } = require("../middlewares/AuthRole");
 const { texto, numero, id, HttpError } = require("../utils/validation");
 
 function nomeCategoria(valor) {
@@ -29,7 +29,7 @@ const registrarCategoria = (categoria) =>
     [categoria],
   );
 
-router.get("/", autenticar, async (req, res) => {
+router.get("/", async (req, res) => {
   const { rows: itens } = await db.query(
     "SELECT * FROM material WHERE ativo = true ORDER BY categoria, nome",
   );
@@ -44,7 +44,7 @@ router.get("/", autenticar, async (req, res) => {
   });
 });
 
-router.post("/", [autenticar, apenasAdmin], async (req, res) => {
+router.post("/", apenasAdmin, async (req, res) => {
   const valores = dados(req.body);
   await registrarCategoria(valores[0]);
   const { rows } = await db.query(
@@ -55,7 +55,7 @@ router.post("/", [autenticar, apenasAdmin], async (req, res) => {
 });
 
 // Renomeia uma categoria e move os materiais dela para o novo nome.
-router.put("/categorias/:nome", [autenticar, apenasAdmin], async (req, res) => {
+router.put("/categorias/:nome", apenasAdmin, async (req, res) => {
   const atual = nomeCategoria(req.params.nome);
   const novo = nomeCategoria(req.body.nome);
   const conn = await db.getClient();
@@ -93,7 +93,7 @@ router.put("/categorias/:nome", [autenticar, apenasAdmin], async (req, res) => {
 });
 
 // Só exclui categoria sem materiais ativos, para ninguém perder material sem querer.
-router.delete("/categorias/:nome", [autenticar, apenasAdmin], async (req, res) => {
+router.delete("/categorias/:nome", apenasAdmin, async (req, res) => {
   const nome = nomeCategoria(req.params.nome);
   const conn = await db.getClient();
   try {
@@ -123,7 +123,7 @@ router.delete("/categorias/:nome", [autenticar, apenasAdmin], async (req, res) =
   }
 });
 
-router.put("/:id", [autenticar, apenasAdmin], async (req, res) => {
+router.put("/:id", apenasAdmin, async (req, res) => {
   const valores = dados(req.body);
   await registrarCategoria(valores[0]);
   const { rowCount } = await db.query(
@@ -135,7 +135,7 @@ router.put("/:id", [autenticar, apenasAdmin], async (req, res) => {
   res.json({ message: "Material atualizado." });
 });
 
-router.delete("/:id", [autenticar, apenasAdmin], async (req, res) => {
+router.delete("/:id", apenasAdmin, async (req, res) => {
   const { rowCount } = await db.query(
     "UPDATE material SET ativo = false WHERE id_material = $1 AND ativo = true",
     [id(req.params.id)],

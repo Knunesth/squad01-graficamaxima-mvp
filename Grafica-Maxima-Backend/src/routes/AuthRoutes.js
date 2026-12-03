@@ -1,9 +1,10 @@
-﻿const router = require("express").Router();
+const router = require("express").Router();
 const auth = require("../controllers/AuthController");
 const { autenticar, apenasAdmin } = require("../middlewares/AuthRole");
 const db = require("../config/db");
 const { id, HttpError, texto } = require("../utils/validation");
 const { createLoginRateLimiter } = require("../middlewares/loginRateLimiter");
+const { hashPassword } = require("../services/password");
 const { contaProtegida } = require("../utils/contaProtegida");
 const loginRateLimiter = createLoginRateLimiter();
 
@@ -52,7 +53,7 @@ router.patch("/usuarios/:id/senha", autenticar, apenasAdmin, async (req, res) =>
   await recusarContaProtegida(userId);
   const { rowCount } = await db.query(
     "UPDATE usuario SET senha_hash = $1, token_version = token_version + 1 WHERE id_usuario = $2",
-    [await auth.hashPassword(senha), userId],
+    [await hashPassword(senha), userId],
   );
   if (!rowCount) throw new HttpError(404, "Usuário não encontrado.");
   res.json({ message: "Senha redefinida. As sessões anteriores foram encerradas." });

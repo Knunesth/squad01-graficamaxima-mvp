@@ -1,4 +1,4 @@
-import React, { useId, forwardRef } from "react";
+import { useId, forwardRef } from "react";
 
 export const InputField = forwardRef(function InputField(
   { label, id, error, className = "", ...props },

@@ -1,4 +1,3 @@
-import React from "react";
 import { STATUS_OPCOES, varianteStatus } from "./status.js";
 
 /**

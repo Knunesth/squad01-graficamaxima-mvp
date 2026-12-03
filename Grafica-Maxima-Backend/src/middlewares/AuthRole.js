@@ -1,4 +1,4 @@
-﻿const jwt = require("jsonwebtoken");
+const jwt = require("jsonwebtoken");
 const db = require("../config/db");
 async function autenticar(req, res, next) {
   const cookie = req.headers.cookie

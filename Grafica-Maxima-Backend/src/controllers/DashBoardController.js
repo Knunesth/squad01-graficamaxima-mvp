@@ -67,7 +67,6 @@ module.exports = async (req, res) => {
   let valorAprovados = 0;
   const statusCounts = {};
 
-  // Calculate period metrics
   for (const row of rows) {
     const semana =
       semanas[
@@ -89,8 +88,7 @@ module.exports = async (req, res) => {
       semana.ativos += Number(row.valor_total);
   }
 
-  // Calculate active pipeline metrics
-  // Include period rows in statusCounts so we still see 'Finalizado' for the period
+  // Abertos de qualquer mês, mais os finalizados e inativos criados no mês.
   const pipelineRows = [...activeRows];
   for (const row of rows) {
     if (row.status === "Finalizado" || row.status === "Inativo") {
@@ -98,7 +96,6 @@ module.exports = async (req, res) => {
     }
   }
 
-  // Remove duplicates just in case
   const uniquePipelineRows = pipelineRows.filter(
     (v, i, a) => a.findIndex((t) => t.id_orcamento === v.id_orcamento) === i,
   );

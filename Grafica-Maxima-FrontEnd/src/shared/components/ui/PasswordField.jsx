@@ -1,4 +1,4 @@
-import React, { forwardRef, useId, useState } from "react";
+import { forwardRef, useId, useState } from "react";
 import { Check, Eye, EyeOff, Circle } from "lucide-react";
 import { avaliarSenha } from "@/shared/utils/password.js";
 

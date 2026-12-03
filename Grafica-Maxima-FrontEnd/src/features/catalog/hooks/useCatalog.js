@@ -8,7 +8,7 @@ export function useCatalogo() {
       const { data } = await api.get("/api/materiais");
       return data;
     },
-    staleTime: 1000 * 60 * 30, // 30 minutes
+    staleTime: 1000 * 60 * 30,
   });
 }
 

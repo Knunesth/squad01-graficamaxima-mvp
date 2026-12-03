@@ -93,7 +93,7 @@ Navegador (React) → Vercel (site + proxy `/api`) → Railway (Express) → Sup
 ## Bloco 6 — Testes e qualidade (slides 11 e 16)
 
 **Precisa saber explicar**
-- Os números: 285 testes escritos (115 unitários, 80 de integração, 90 de frontend). Os 80 de integração não foram reexecutados depois das últimas correções. Diga isso se perguntarem.
+- Os números: 289 testes escritos (116 unitários, 84 de integração, 89 de frontend), todos aprovados em 02/12/2026.
 - Por que os testes de integração usam PostgreSQL real em schema temporário.
 - A prática "teste primeiro para o defeito".
 

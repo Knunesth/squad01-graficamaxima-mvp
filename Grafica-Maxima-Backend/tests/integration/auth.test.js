@@ -88,7 +88,7 @@ describe('API — autenticação e usuários', { skip: motivoParaPular() }, () =
     const lista = await ctx.req('/api/auth/usuarios', { cookie: s.admin });
     assert.equal(lista.status, 200);
     const pendente = lista.body.find((u) => u.id_usuario === idNovo);
-    assert.deepEqual(pendente, { id_usuario: idNovo, nome: 'novo.usuario', login: 'novo.usuario', tipo: 'atendente', ativo: false });
+    assert.deepEqual(pendente, { id_usuario: idNovo, nome: 'novo.usuario', login: 'novo.usuario', tipo: 'atendente', ativo: false, protegido: false });
     for (const usuario of lista.body) assert.ok(!('senha_hash' in usuario) && !('token_version' in usuario));
   });
 

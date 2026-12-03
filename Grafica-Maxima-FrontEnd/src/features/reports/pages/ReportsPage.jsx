@@ -278,8 +278,6 @@ export default function ReportsPage() {
   });
   const report = reportsQuery.data?.current;
   const history = reportsQuery.data?.history || [];
-  const chartData = history;
-
   function abrirImpressao() {
     window.print();
   }
@@ -409,7 +407,7 @@ export default function ReportsPage() {
                   <p>Vendas registradas em relatórios anteriores.</p>
                 </div>
               </div>
-              <RevenueChart reports={chartData} />
+              <RevenueChart reports={history} />
             </section>
 
             <section className="report-panel panel" aria-labelledby="report-products-title">

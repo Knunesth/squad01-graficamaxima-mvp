@@ -1,5 +1,5 @@
 const router = require("express").Router();
-const { autenticar, apenasAdmin } = require("../middlewares/AuthRole");
+const { apenasAdmin } = require("../middlewares/AuthRole");
 const { HttpError, id, numero, texto } = require("../utils/validation");
 const { getPeriod, todayAtTimezone } = require("../services/reporting/period");
 const {
@@ -19,7 +19,7 @@ const {
   listDeliveries,
 } = require("../services/whatsapp/deliveryService");
 
-router.use(autenticar, apenasAdmin);
+router.use(apenasAdmin);
 
 function reportType(value, required = true) {
   if (!value && !required) return undefined;

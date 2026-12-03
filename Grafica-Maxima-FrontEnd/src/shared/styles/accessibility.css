@@ -93,7 +93,6 @@ button, .button, input, select, textarea, .report-history-item { min-height: 44p
 .button-danger:hover:not(:disabled), a.button-danger:hover { color: #fff; background: #80152f; }
 .button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
 .button[aria-busy="true"] { cursor: progress; }
-.remove-material { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
 .report-remove-recipient { min-height: 44px; }
 input, select, textarea { font-size: 1rem; }
 

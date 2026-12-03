@@ -10,6 +10,6 @@ export function useDashboard(mes) {
   return useQuery({
     queryKey: ["dashboard", mes],
     queryFn: () => fetchDashboard(mes),
-    staleTime: 1000 * 60 * 5, // 5 min cache
+    staleTime: 1000 * 60 * 5,
   });
 }

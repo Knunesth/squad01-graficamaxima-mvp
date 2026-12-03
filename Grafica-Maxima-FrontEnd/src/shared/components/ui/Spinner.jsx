@@ -1,5 +1,3 @@
-import React from "react";
-
 export function Spinner({ className = "" }) {
   return (
     <svg

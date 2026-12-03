@@ -107,11 +107,6 @@ As tabelas `papel`, `impressao`, `acabamento`, `corte`, `servico`, `documento` e
 - `app.use('/api', autenticar)`: tudo depois disso exige sessão. Em seguida vêm orçamentos, clientes, materiais, cálculo, relatórios e o dashboard.
 - Por último: resposta 404 em JSON e o `errorHandler`.
 
-#### `setup.js · migrate.js (raiz do backend)`
-
-- `setup.js` roda `npm run migrate` e depois `npm run seed`, parando no primeiro erro.
-- `migrate.js` apenas chama `scripts/migrate.js`. São atalhos para manter compatibilidade.
-
 ### 3.2 Configuração (`src/config/`)
 
 #### `src/config/db.js`
@@ -316,7 +311,7 @@ O arquivo mais importante do backend.
 | `scripts/import-catalog.js` | Importa catálogos por CSV (materiais, papéis, impressões, acabamentos, cortes e preços por m²), validando campos e atualizando por chave natural. Modelos em `Grafica-Maxima-Backend/docs/modelos-catalogo/`. |
 | `scripts/backup-db.js` | Gera um backup com `pg_dump` em `private-backups/` (ignorada pelo Git). A senha vai por variável de ambiente, não por argumento. |
 | `scripts/check-syntax.js` | É o `npm run build` do backend: roda `node --check` em todos os `.js`. |
-| `scripts/e2e-connection.js` · `e2e-phase7.js` | Roteiros ponta a ponta contra um backend e banco reais: login, clientes, orçamento, status, PDF, m², dashboard, relatórios e permissões. |
+| `scripts/e2e-phase7.js` | Roteiro ponta a ponta com PostgreSQL local em schema temporário: importação do catálogo, senhas e sessões, relatórios atrasados em modo mock, `/health` e logs. |
 
 #### Comandos do `package.json` (backend)
 
@@ -358,7 +353,6 @@ O arquivo mais importante do backend.
 
 #### `src/shared/utils/`
 
-- `cn.js`: junta classes CSS (`clsx` + `tailwind-merge`).
 - `format.js`: `moeda`, `decimal`, `inteiro`, `dataBR`, `dataISO`, `aprovado`, e as máscaras `documentoBR` (CPF ou CNPJ) e `telefoneBR`.
 - `password.js`: `avaliarSenha()` avalia a senha (12 caracteres, maiúscula e minúscula, número, símbolo recomendado), dá nível de Fraca a Forte e derruba a nota se contiver o login.
 
@@ -472,7 +466,7 @@ A tela mais complexa (506 linhas); serve para criar e editar.
 | Arquivo | Papel |
 |---|---|
 | `global.css` | Importa os demais em ordem; `experience.css` vem por último. |
-| `reset.css`, `base.css`, `document.css` | Reinício do navegador e regras básicas do documento. |
+| `base.css`, `document.css` | Regras básicas do documento. |
 | `tokens.css` | Variáveis de design: cores da marca (ciano, magenta, amarelo, índigo), espaçamento, raios, sombras e foco. |
 | `components.css`, `wireframe.css`, `screens.css`, `brand.css` | Estilo dos componentes e das telas, derivado dos wireframes de 1440 px. |
 | `accessibility.css` | Foco visível, alvos de toque de 44 px e redução de movimento. |

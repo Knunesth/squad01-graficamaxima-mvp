@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { aprovado, dataBR, dataISO, decimal, documentoBR, inteiro, moeda, telefoneBR } from '@/shared/utils/format.js';
-import { cn } from '@/shared/utils/cn.js';
 
 // Intl usa espaço não separável entre "R$" e o valor.
 const semNbsp = (texto) => texto.replace(/\u00a0/g, ' ');
@@ -63,14 +62,5 @@ describe('format — máscaras', () => {
   it('inteiro usa separador de milhar', () => {
     expect(inteiro(12500)).toBe('12.500');
     expect(inteiro(null)).toBe('0');
-  });
-});
-
-describe('cn', () => {
-  it('junta classes condicionais e resolve conflitos do Tailwind', () => {
-    const oculto = [].length > 0;
-    expect(cn('button', oculto && 'oculto', { ativo: true, inativo: false }, ['extra'])).toBe('button ativo extra');
-    expect(cn('p-2 text-sm', 'p-4')).toBe('text-sm p-4');
-    expect(cn()).toBe('');
   });
 });

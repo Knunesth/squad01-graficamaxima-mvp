@@ -188,8 +188,7 @@ td.cell-number,
 }
 
 .cell-actions,
-.table th.cell-actions,
-.quotes-table .table .quote-actions {
+.table th.cell-actions {
   width: 1%;
   text-align: right;
   white-space: nowrap;
@@ -1050,9 +1049,6 @@ fieldset.field legend {
   }
 }
 
-@media (max-width: 800px) {
-}
-
 /* Senha: mostrar/ocultar, medidor de força e requisitos */
 .password-wrap {
   position: relative;
@@ -1157,11 +1153,6 @@ fieldset.field legend {
 .login-rule {
   margin: -8px 0 0;
   line-height: 1.4;
-}
-
-.protected-note {
-  display: block;
-  margin-top: 4px;
 }
 
 /* Tela de usuários */
